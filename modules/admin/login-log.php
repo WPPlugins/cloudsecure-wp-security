@@ -21,31 +21,33 @@ class CloudSecureWP_Admin_Login_Log extends CloudSecureWP_Admin_Common {
 		$conditions = array();
 		$referer    = wp_get_referer();
 
-		if ( empty( $referer ) && ! empty( $_POST ) && check_admin_referer( $this->login_log->get_feature_key() . '_csrf' ) ) {
-			if ( ! empty( $_POST['done'] ?? '' ) ) {
+		if ( empty( $referer ) ) {
+			if ( ! empty( $_POST ) && check_admin_referer( $this->login_log->get_feature_key() . '_csrf' ) ) {
+				if ( ! empty( $_POST['done'] ?? '' ) ) {
 
-				if ( isset( $_POST['condition_status'] ) && ! empty( $_POST['condition_status'] ) ) {
-					$conditions['condition_status'] = trim( sanitize_text_field( $_POST['condition_status'] ) );
-				}
+					if ( isset( $_POST['condition_status'] ) && ! empty( $_POST['condition_status'] ) ) {
+						$conditions['condition_status'] = trim( sanitize_text_field( $_POST['condition_status'] ) );
+					}
 
-				if ( isset( $_POST['condition_ip'] ) && ! empty( $_POST['condition_ip'] ) ) {
-					$conditions['condition_ip'] = trim( sanitize_text_field( $_POST['condition_ip'] ) );
-				}
+					if ( isset( $_POST['condition_ip'] ) && ! empty( $_POST['condition_ip'] ) ) {
+						$conditions['condition_ip'] = trim( sanitize_text_field( $_POST['condition_ip'] ) );
+					}
 
-				if ( isset( $_POST['condition_ip_other_than'] ) && ! empty( $_POST['condition_ip_other_than'] ) ) {
-					$conditions['condition_ip_other_than'] = trim( sanitize_text_field( $_POST['condition_ip_other_than'] ) );
-				}
+					if ( isset( $_POST['condition_ip_other_than'] ) && ! empty( $_POST['condition_ip_other_than'] ) ) {
+						$conditions['condition_ip_other_than'] = trim( sanitize_text_field( $_POST['condition_ip_other_than'] ) );
+					}
 
-				if ( isset( $_POST['condition_method'] ) && ! empty( $_POST['condition_method'] ) ) {
-					$conditions['condition_method'] = trim( sanitize_text_field( $_POST['condition_method'] ) );
-				}
+					if ( isset( $_POST['condition_method'] ) && ! empty( $_POST['condition_method'] ) ) {
+						$conditions['condition_method'] = trim( sanitize_text_field( $_POST['condition_method'] ) );
+					}
 
-				if ( isset( $_POST['condition_name'] ) && ! empty( $_POST['condition_name'] ) ) {
-					$conditions['condition_name'] = trim( sanitize_text_field( $_POST['condition_name'] ) );
-				}
+					if ( isset( $_POST['condition_name'] ) && ! empty( $_POST['condition_name'] ) ) {
+						$conditions['condition_name'] = trim( sanitize_text_field( $_POST['condition_name'] ) );
+					}
 
-				if ( isset( $_POST['condition_name_other_than'] ) && ! empty( $_POST['condition_name_other_than'] ) ) {
-					$conditions['condition_name_other_than'] = trim( sanitize_text_field( $_POST['condition_name_other_than'] ) );
+					if ( isset( $_POST['condition_name_other_than'] ) && ! empty( $_POST['condition_name_other_than'] ) ) {
+						$conditions['condition_name_other_than'] = trim( sanitize_text_field( $_POST['condition_name_other_than'] ) );
+					}
 				}
 			}
 		} elseif ( false !== strpos( $referer, 'page=login_log' ) ) {

@@ -145,7 +145,7 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 		$charset_collate = $wpdb->get_charset_collate();
 		$table_name      = $this->get_table_name();
 
-		$sql  = "CREATE TABLE IF NOT EXISTS {$table_name} ( ";
+		$sql  = "CREATE TABLE {$table_name} ( ";
 		$sql .= "  ip VARCHAR( 39 ) NOT NULL DEFAULT '', ";
 		$sql .= '  status INT NOT NULL DEFAULT 0, ';
 		$sql .= '  failed_count INT NOT NULL DEFAULT 0, ';
@@ -165,8 +165,9 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 	public function remove_expired_login(): void {
 		global $wpdb;
 
+		$table_name   = $this->get_table_name();
 		$expired_hour = self::LOGIN_EXPIRED_HOUR;
-		$sql          = $wpdb->prepare( "DELETE FROM {$wpdb->prefix}cloudsecurewp_login WHERE login_at < SYSDATE() - INTERVAL %d HOUR", $expired_hour );
+		$sql          = "DELETE FROM {$table_name} WHERE login_at < SYSDATE() - INTERVAL {$expired_hour} HOUR;";
 
 		$wpdb->query( $sql );
 	}

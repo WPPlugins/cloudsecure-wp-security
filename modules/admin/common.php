@@ -97,19 +97,6 @@ class CloudSecureWP_Admin_Common extends CloudSecureWP_Common {
 	}
 
 	/**
-	 * wp_nonceのチェック
-	 *
-	 * @return bool
-	 */
-	protected function check_admin_referer( string $feature_key ): bool {
-		if ( ! empty( $_POST ) ) {
-			check_admin_referer( $feature_key . '_csrf', '_wpnonce' );
-			return true;
-		}
-		return false;
-	}
-
-	/**
 	 * checkbox radioのchecked
 	 *
 	 * @param array $datas
@@ -140,13 +127,13 @@ class CloudSecureWP_Admin_Common extends CloudSecureWP_Common {
 				'id'    => array(),
 				'class' => array(),
 			),
-			'a' => array(
+			'a'   => array(
 				'href'   => array(),
 				'target' => array(),
 			),
-			'br' => array(),
+			'br'  => array(),
 		);
-		
+
 		wp_enqueue_script( 'cloudsecurewp', $this->info['plugin_url'] . 'assets/js/script.js' );
 
 		if ( is_multisite() ) {

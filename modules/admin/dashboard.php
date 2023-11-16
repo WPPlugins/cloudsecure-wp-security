@@ -69,6 +69,11 @@ class CloudSecureWP_Admin_Dashboard extends CloudSecureWP_Admin_Common {
 					<div class="box-row-title"><a href="?page=captcha">画像認証追加</a></div>
 					<div class="box-row-content">ログインフォーム、コメントフォームなどに画像認証を追加します。</div>
 				</div>
+				<div class="box-row">
+					<div class="flag val-<?php echo esc_attr( $this->datas['two_factor_authentication'] ); ?>"><?php echo esc_html( $this->datas['two_factor_authentication'] ); ?></div>
+					<div class="box-row-title"><a href="?page=two_factor_authentication">2段階認証</a></div>
+					<div class="box-row-content">ユーザー名とパスワードの入力に加え、別のコードで追加認証を行います。</div>
+				</div>
 			</div>
 		</div>
 		<div class="box">
@@ -83,6 +88,11 @@ class CloudSecureWP_Admin_Dashboard extends CloudSecureWP_Admin_Common {
 					<div class="flag val-<?php echo esc_attr( $this->datas['update_notice'] ); ?>"><?php echo esc_html( $this->datas['disable_login'] ); ?></div>
 					<div class="box-row-title"><a href="?page=update_notification">アップデート通知</a></div>
 					<div class="box-row-content">WordPress、プラグイン、テーマのアップデートを通知します。</div>
+				</div>
+				<div class="box-row">
+					<div class="flag val-<?php echo esc_attr( $this->datas['server_error_notification'] ); ?>"><?php echo esc_html( $this->datas['server_error_notification'] ); ?></div>
+					<div class="box-row-title"><a href="?page=server_error_notification">サーバーエラー通知</a></div>
+					<div class="box-row-content">サーバーエラーが発生した場合、エラー履歴を記録し、メールで通知します。</div>
 				</div>
 			</div>
 		</div>

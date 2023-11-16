@@ -105,10 +105,10 @@ class CloudSecureWP_Login_Log extends CloudSecureWP_Common {
 
 		$wpdb->query( 'START TRANSACTION' );
 		$wpdb->insert( $table_name, $data );
-		$row = $wpdb->get_row( $wpdb->prepare("SELECT id FROM {$wpdb->prefix}cloudsecurewp_login_log ORDER BY id DESC LIMIT 1 OFFSET %d", $max_log), ARRAY_A );
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}cloudsecurewp_login_log ORDER BY id DESC LIMIT 1 OFFSET %d", $max_log ), ARRAY_A );
 
 		if ( ! empty( $row ?? array() ) ) {
-			$wpdb->query( $wpdb->prepare("DELETE FROM {$wpdb->prefix}cloudsecurewp_login_log WHERE id <= %d", $row['id']) );
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}cloudsecurewp_login_log WHERE id <= %d", $row['id'] ) );
 		}
 
 		$wpdb->query( 'COMMIT' );
@@ -255,7 +255,7 @@ class CloudSecureWP_Login_Log extends CloudSecureWP_Common {
 		$charset_collate = $wpdb->get_charset_collate();
 		$table_name      = $this->get_table_name();
 
-		$sql  = "CREATE TABLE IF NOT EXISTS {$table_name} ( ";
+		$sql  = "CREATE TABLE {$table_name} ( ";
 		$sql .= 'id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, ';
 		$sql .= "name VARCHAR( 60 ) NOT NULL DEFAULT '', ";
 		$sql .= "ip VARCHAR( 39 ) NOT NULL DEFAULT '', ";

@@ -1,0 +1,64 @@
+<?php
+
+if ( ! class_exists( 'WP_List_Table' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+}
+
+class CloudSecureWP_Server_Error_Table extends WP_List_Table {
+
+	private $server_error_notification;
+
+	function __construct( CloudSecureWP_Server_Error_Notification $server_error_notification ) {
+		parent::__construct();
+		$this->server_error_notification = $server_error_notification;
+	}
+
+	public function prepare_items() {
+		$per_page                          = 50;
+		$orderby                           = sanitize_text_field( $_GET['orderby'] ?? 'created_at' );
+		$order                             = sanitize_text_field( $_GET['order'] ?? 'desc' );
+		$offset                            = ( $this->get_pagenum() - 1 ) * $per_page;
+		list( $this->items, $total_items ) = $this->server_error_notification->get_server_errors( $orderby, $order, $per_page, $offset );
+		$this->_column_headers             = array(
+			$this->get_columns(),
+			array(),
+			$this->get_sortable_columns(),
+		);
+
+		$this->set_pagination_args(
+			array(
+				'total_items' => $total_items,
+				'per_page'    => $per_page,
+			)
+		);
+	}
+
+	public function get_columns(): array {
+		return array(
+			'created_at' => '日時',
+			'type'       => 'タイプ',
+			'message'    => 'メッセージ',
+			'file'       => 'ファイル',
+			'line'       => '行',
+		);
+	}
+
+	public function get_sortable_columns(): array {
+		return array(
+			'created_at' => array( 'created_at' ),
+			'type'       => array( 'type' ),
+			'message'    => array( 'message' ),
+			'file'       => array( 'file' ),
+			'line'       => array( 'line' ),
+		);
+	}
+
+	public function column_default( $item, $column_name ) {
+		switch ( $column_name ) {
+			case 'message':
+				return nl2br( $item[ $column_name ] );
+			default:
+				return $item[ $column_name ];
+		}
+	}
+}

@@ -195,9 +195,10 @@ class CloudSecureWP_ReallySimpleCaptcha {
 	 *
 	 * @param string $prefix File prefix used for both files
 	 * @param string $response CAPTCHA response
+	 *
 	 * @return bool Return true if the two match, otherwise return false.
 	 */
-	public function check( $prefix, $response ) {
+	public function check( string $prefix, string $response ): bool {
 		if ( 0 === strlen( $prefix ) ) {
 			return false;
 		}

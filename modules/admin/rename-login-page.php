@@ -48,10 +48,8 @@ class CloudSecureWP_Admin_Rename_Login_Page extends CloudSecureWP_Admin_Common {
 						$tmp = sanitize_text_field( $_POST[ $key ] ?? '' );
 						if ( ! $tmp || ! preg_match( '/^[a-z0-9_\-]{4,12}$/', $tmp ) ) {
 							$this->errors[] = 'ログインページ名の値が不正です<br />( 半角英小文字、半角数字、ハイフン、アンダースコアが使用可能で4文字以上12文字以下で入力してください )';
-						} else {
-							if ( $this->rename_login_page->is_duplicat_file( $tmp ) ) {
+						} elseif ( $this->rename_login_page->is_duplicat_file( $tmp ) ) {
 								$this->errors[] = 'ログインページ名の値が不正です<br />( 既に存在する名称です )';
-							}
 						}
 						$this->datas[ $key ] = $tmp;
 						break;
@@ -90,15 +88,13 @@ class CloudSecureWP_Admin_Rename_Login_Page extends CloudSecureWP_Admin_Common {
 						$this->datas['rename_login_page_name'] = $old_data['rename_login_page_name'];
 						$this->rename_login_page->save_settings( $this->datas );
 					}
-				} else {
-					if ( $this->rename_login_page->remove_htaccess() ) {
+				} elseif ( $this->rename_login_page->remove_htaccess() ) {
 						$logout_url .= 'f';
 						wp_redirect( $logout_url );
 						exit;
 
-					} else {
-						$this->errors[] = self::MESSAGES['error_htaccess_update'];
-					}
+				} else {
+					$this->errors[] = self::MESSAGES['error_htaccess_update'];
 				}
 			}
 		}

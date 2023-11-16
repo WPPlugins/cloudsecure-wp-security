@@ -21,17 +21,17 @@ class CloudSecureWP_CAPTCHA extends CloudSecureWP_Common {
 
 	function __construct( array $info, CloudSecureWP_Config $config ) {
 		parent::__construct( $info );
-		$this->config  = $config;
-		$this->captcha = new CloudSecureWP_ReallySimpleCaptcha();
+		$this->config       = $config;
+		$this->captcha      = new CloudSecureWP_ReallySimpleCaptcha();
 		$this->allowed_html = array(
-			'p' => array(
+			'p'     => array(
 				'class' => array(),
 			),
 			'style' => array(),
 			'label' => array(
 				'for' => array(),
 			),
-			'img' => array(
+			'img'   => array(
 				'src' => array(),
 				'alt' => array(),
 			),
@@ -274,8 +274,9 @@ class CloudSecureWP_CAPTCHA extends CloudSecureWP_Common {
 	 */
 	public function check_captcha(): bool {
 		if ( ! empty( $_POST ) && check_admin_referer( $this->get_feature_key() . '_csrf', 'cloudsecurewp_captcha_wpnonce' ) ) {
-			return $this->captcha->check( sanitize_text_field( $_POST[ self::PREFIX_FORM_NAME ] ?? ''), sanitize_text_field( $_POST[ self::CAPTCHA_FORM_NAME ] ?? ''), false );
+			return $this->captcha->check( sanitize_text_field( $_POST[ self::PREFIX_FORM_NAME ] ?? '' ), sanitize_text_field( $_POST[ self::CAPTCHA_FORM_NAME ] ?? '' ) );
 		}
+
 		return false;
 	}
 
@@ -359,10 +360,8 @@ class CloudSecureWP_CAPTCHA extends CloudSecureWP_Common {
 	 * ユーザー登録フォーム画像認証チェック
 	 */
 	public function register_post( $username, $email, $errors ) {
-		if ( $this->check_captcha() ) {
-			return $errors;
+		if ( ! $this->check_captcha() ) {
+			$errors->add( self::CAPTCHA_FORM_NAME, self::CAPTCHA_ERROR_MESSAGE );
 		}
-
-		$errors->add( self::CAPTCHA_FORM_NAME, self::CAPTCHA_ERROR_MESSAGE );
 	}
 }

@@ -2,8 +2,8 @@
 Contributors: cloudsecure
 Tags: cloudsecure, security, wp login, login lock, login alert, captcha, brute force, anti spam, comment spam, seo, waf, firewall
 Requires at least: 5.3.15
-Tested up to: 6.4
-Stable tag: 1.0.2
+Tested up to: 6.4.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,12 @@ REST APIを無効化し、その悪用から管理画面を守ります。
 ログインフォーム、コメントフォーム、パスワードリセットフォーム、ユーザー登録フォームに設定できます。
 ブルートフォースアタックやパスワードリスト攻撃などの不正なログインを試みる攻撃や、悪意のあるプログラムからの機械的な不正アクセスを防止する機能です。
 
+= 2段階認証 =
+ログイン時、ユーザー名とパスワードの入力に加え、別のコードで追加認証を行います。
+利用するには、[Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2) アプリケーションでデバイスを登録する必要があります。
+アプリケーションに表示された6桁の認証コードをログイン画面で入力し、すべての情報が一致すればログインできます。
+ユーザー名やパスワードを不正入手した第三者によるログインやなりすましを防止し、セキュリティを強化します。
+
 = ログイン通知 =
 ログインがあったとき、ユーザーにメールで通知します。
 心当たりのないメールを受信した場合、不正なログインを疑ってください。
@@ -66,6 +72,10 @@ REST APIを無効化し、その悪用から管理画面を守ります。
 WordPress、プラグイン、テーマの更新が必要になったとき、管理者にメールで通知します。
 更新の確認は24時間ごとに行われます。
 常に最新版を使用することが、セキュリティの基本です。
+
+= サーバーエラー通知 =
+サーバーエラー「HTTPステータスコード500（Internal Server Error）」が発生したとき、エラーの履歴を記録し、管理者にメールで通知します。
+1時間以内に同じタイプのエラーが発生した場合、エラーの履歴は記録しますが、メールでの通知は行いません。
 
 = ログイン履歴 =
 管理画面にログインした履歴を表示します。
@@ -88,6 +98,9 @@ WordPress、プラグイン、テーマの更新が必要になったとき、�
 [CloudSecure WP Security FAQ](https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/faq.php)
 
 == Changelog ==
+
+= 1.1.0 =
+* 2機能を追加（2段階認証、サーバーエラー通知）
 
 = 1.0.2 =
 * 軽微な修正

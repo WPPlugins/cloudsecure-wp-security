@@ -72,12 +72,10 @@ class CloudSecureWP_Admin_Disable_XMLRPC extends CloudSecureWP_Admin_Common {
 							$this->disable_xmlrpc->save_settings( $this->datas );
 						}
 					}
-				} else {
-					if ( $this->disable_xmlrpc->remove_htaccess() ) {
+				} elseif ( $this->disable_xmlrpc->remove_htaccess() ) {
 						$this->messages[] = 'XML-RPC無効化機能が無効になりました。';
-					} else {
-						$this->errors[] = self::MESSAGES['error_htaccess_update'];
-					}
+				} else {
+					$this->errors[] = self::MESSAGES['error_htaccess_update'];
 				}
 			}
 		}

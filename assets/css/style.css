@@ -45,6 +45,7 @@
 	aspect-ratio: 380/42;
 	background-image: url("../images/logo.png");
 	background-size: contain;
+	background-repeat: no-repeat;
 }
 
 /* コンテンツの全体を囲む */
@@ -441,7 +442,7 @@ border: none;
 	margin-right: 14px;
 	background-color: #329ff1;
 	font-size: 0;
-	content: "有効";
+	content: "\6709\52b9";
 }
 
 #cloudsecure-wp-security .val-t:after {
@@ -453,7 +454,7 @@ border: none;
 	color: #fff;
 	font-size: 11px;
 	text-align: center;
-	content: "有効";
+	content: "\6709\52b9";
 }
 
 /* 有効のラベル（無効） */
@@ -943,7 +944,9 @@ border: none;
 
 	/* テーブルのトップの各セル */
 	#cloudsecure-wp-security #login-log th.sortable a,
-	#cloudsecure-wp-security #login-log th.sorted a {
+	#cloudsecure-wp-security #login-log th.sorted a,
+	#cloudsecure-wp-security .cloudsecure-wp-security_page_server_error_notification th.sortable a,
+	#cloudsecure-wp-security .cloudsecure-wp-security_page_server_error_notification th.sorted a {
 		padding: 12px 23px;
 		padding-right: 8px;
 		font-size: 13px;

@@ -57,12 +57,10 @@ class CloudSecureWP_Admin_Restrict_Admin_Page extends CloudSecureWP_Admin_Common
 						$this->datas['restrict_admin_page_paths'] = $old_data['restrict_admin_page_paths'];
 						$this->restrict_admin_page->save_settings( $this->datas );
 					}
-				} else {
-					if ( $this->restrict_admin_page->remove_htaccess() ) {
+				} elseif ( $this->restrict_admin_page->remove_htaccess() ) {
 						$this->messages[] = '管理画面アクセス制限管理画面アクセス制限機能が無効になりました。';
-					} else {
-						$this->errors[] = self::MESSAGES['error_htaccess_update'];
-					}
+				} else {
+					$this->errors[] = self::MESSAGES['error_htaccess_update'];
 				}
 			}
 		}
