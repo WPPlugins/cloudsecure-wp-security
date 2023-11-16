@@ -231,6 +231,9 @@ class CloudSecureWP extends CloudSecureWP_Common {
 	 */
 	public function activate(): void {
 		$this->config->rm();
+		$this->config->set( 'version', $this->info['version'] );
+		$this->config->save();
+
 		$this->login_notification->activate();
 		$this->disable_login->activate();
 		$this->rename_login_page->activate();
@@ -479,7 +482,7 @@ class CloudSecureWP extends CloudSecureWP_Common {
 			return;
 		}
 
-		if ( version_compare( $old_version, '1.1.1' ) < 0 ) {
+		if ( version_compare( $old_version, '1.1.0' ) < 0 ) {
 			$this->two_factor_authentication->activate();
 			$this->server_error_notification->activate();
 		}
