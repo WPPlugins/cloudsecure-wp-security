@@ -145,13 +145,13 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 		$charset_collate = $wpdb->get_charset_collate();
 		$table_name      = $this->get_table_name();
 
-		$sql  = "CREATE TABLE {$table_name} ( ";
-		$sql .= "  ip VARCHAR( 39 ) NOT NULL DEFAULT '', ";
-		$sql .= '  status INT NOT NULL DEFAULT 0, ';
-		$sql .= '  failed_count INT NOT NULL DEFAULT 0, ';
-		$sql .= '  login_at DATETIME, ';
-		$sql .= '  UNIQUE KEY index_ip ( ip ) ';
-		$sql .= " ) {$charset_collate};";
+		$sql = "CREATE TABLE {$table_name} ( 
+			ip VARCHAR( 39 ) NOT NULL DEFAULT '', 
+			status INT NOT NULL DEFAULT 0, 
+			failed_count INT NOT NULL DEFAULT 0, 
+			login_at DATETIME, 
+			UNIQUE KEY index_ip ( ip ) 
+			) {$charset_collate}";
 
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		dbDelta( $sql );

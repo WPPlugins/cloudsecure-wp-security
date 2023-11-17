@@ -255,15 +255,15 @@ class CloudSecureWP_Login_Log extends CloudSecureWP_Common {
 		$charset_collate = $wpdb->get_charset_collate();
 		$table_name      = $this->get_table_name();
 
-		$sql  = "CREATE TABLE {$table_name} ( ";
-		$sql .= 'id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, ';
-		$sql .= "name VARCHAR( 60 ) NOT NULL DEFAULT '', ";
-		$sql .= "ip VARCHAR( 39 ) NOT NULL DEFAULT '', ";
-		$sql .= 'status INT NOT NULL DEFAULT 0, ';
-		$sql .= 'method INT NOT NULL DEFAULT 0, ';
-		$sql .= 'login_at DATETIME, ';
-		$sql .= 'UNIQUE KEY id ( id ) ';
-		$sql .= " ) {$charset_collate};";
+		$sql = "CREATE TABLE {$table_name} ( 
+			id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, 
+			name VARCHAR( 60 ) NOT NULL DEFAULT '', 
+			ip VARCHAR( 39 ) NOT NULL DEFAULT '', 
+			status INT NOT NULL DEFAULT 0, 
+			method INT NOT NULL DEFAULT 0, 
+			login_at DATETIME, 
+			UNIQUE KEY id ( id ) 
+			 ) {$charset_collate}";
 
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		dbDelta( $sql );
