@@ -202,21 +202,25 @@ class CloudSecureWP_Server_Error_Notification extends CloudSecureWP_Common {
 		$this->save_settings( $this->get_default() );
 
 		global $wpdb;
-		$charset_collate = $wpdb->get_charset_collate();
-		$table_name      = $this->get_table_name();
+		$table_name = $this->get_table_name();
+		$table      = $wpdb->get_var( "SHOW TABLES LIKE '{$table_name}'" );
 
-		$sql = "CREATE TABLE {$table_name} ( 
-			id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, 
-			type VARCHAR( 31 ) NOT NULL DEFAULT 0, 
-			message VARCHAR( 65535 ) NOT NULL DEFAULT '', 
-			file VARCHAR( 65535 ) NOT NULL DEFAULT '', 
-			line INT NOT NULL DEFAULT 0, 
-			created_at DATETIME, 
-			UNIQUE KEY id ( id ) 
-			 ) {$charset_collate}";
+		if( is_null( $table ) ) {
+			$charset_collate = $wpdb->get_charset_collate();
 
-		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-		dbDelta( $sql );
+			$sql = "CREATE TABLE {$table_name} ( 
+				id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, 
+				type VARCHAR( 31 ) NOT NULL DEFAULT 0, 
+				message VARCHAR( 65535 ) NOT NULL DEFAULT '', 
+				file VARCHAR( 65535 ) NOT NULL DEFAULT '', 
+				line INT NOT NULL DEFAULT 0, 
+				created_at DATETIME, 
+				UNIQUE KEY id ( id ) 
+				) {$charset_collate}";
+
+			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+			dbDelta( $sql );
+		}
 	}
 
 	/**

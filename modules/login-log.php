@@ -252,20 +252,24 @@ class CloudSecureWP_Login_Log extends CloudSecureWP_Common {
 	 */
 	public function activate(): void {
 		global $wpdb;
-		$charset_collate = $wpdb->get_charset_collate();
-		$table_name      = $this->get_table_name();
+		$table_name = $this->get_table_name();
+		$table      = $wpdb->get_var( "SHOW TABLES LIKE '{$table_name}'" );
 
-		$sql = "CREATE TABLE {$table_name} ( 
-			id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, 
-			name VARCHAR( 60 ) NOT NULL DEFAULT '', 
-			ip VARCHAR( 39 ) NOT NULL DEFAULT '', 
-			status INT NOT NULL DEFAULT 0, 
-			method INT NOT NULL DEFAULT 0, 
-			login_at DATETIME, 
-			UNIQUE KEY id ( id ) 
-			 ) {$charset_collate}";
+		if( is_null( $table ) ) {
+			$charset_collate = $wpdb->get_charset_collate();
 
-		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-		dbDelta( $sql );
+			$sql = "CREATE TABLE {$table_name} ( 
+				id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, 
+				name VARCHAR( 60 ) NOT NULL DEFAULT '', 
+				ip VARCHAR( 39 ) NOT NULL DEFAULT '', 
+				status INT NOT NULL DEFAULT 0, 
+				method INT NOT NULL DEFAULT 0, 
+				login_at DATETIME, 
+				UNIQUE KEY id ( id ) 
+				) {$charset_collate}";
+
+			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+			dbDelta( $sql );
+		}
 	}
 }

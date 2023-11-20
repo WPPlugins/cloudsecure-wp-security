@@ -141,20 +141,23 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 	 */
 	public function create_table(): void {
 		global $wpdb;
+		$table_name = $this->get_table_name();
+		$table      = $wpdb->get_var( "SHOW TABLES LIKE '{$table_name}'" );
 
-		$charset_collate = $wpdb->get_charset_collate();
-		$table_name      = $this->get_table_name();
+		if( is_null( $table ) ) {
+			$charset_collate = $wpdb->get_charset_collate();
 
-		$sql = "CREATE TABLE {$table_name} ( 
-			ip VARCHAR( 39 ) NOT NULL DEFAULT '', 
-			status INT NOT NULL DEFAULT 0, 
-			failed_count INT NOT NULL DEFAULT 0, 
-			login_at DATETIME, 
-			UNIQUE KEY index_ip ( ip ) 
-			) {$charset_collate}";
+			$sql = "CREATE TABLE {$table_name} ( 
+				ip VARCHAR( 39 ) NOT NULL DEFAULT '', 
+				status INT NOT NULL DEFAULT 0, 
+				failed_count INT NOT NULL DEFAULT 0, 
+				login_at DATETIME, 
+				UNIQUE KEY index_ip ( ip ) 
+				) {$charset_collate}";
 
-		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-		dbDelta( $sql );
+			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+			dbDelta( $sql );
+		}
 	}
 
 	/**

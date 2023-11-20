@@ -299,7 +299,7 @@ class CloudSecureWP_Update_Notice extends CloudSecureWP_Common {
 		foreach ( $update_plugins as $plugin_path => $plugin ) {
 			$new_version = '';
 
-			if ( $plugin->new_version !== $last_notice_plugins[ $plugin_path ]['new_version'] ?? '' ) {
+			if ( $plugin->new_version !== ( $last_notice_plugins[ $plugin_path ]['new_version'] ?? '' ) ) {
 				if ( self::PLUGIN_VALUES[2] === (int) $settings[ self::KEY_PLUGIN ] ) {
 					if ( is_plugin_active( $plugin_path ) ) {
 						$new_version = $plugin->new_version;
