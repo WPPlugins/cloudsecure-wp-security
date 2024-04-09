@@ -79,8 +79,8 @@ class CloudSecureWP_Admin_Restrict_Admin_Page extends CloudSecureWP_Admin_Common
 	protected function admin_description(): void {
 		?>
 		<div class="title-block mb-12">
-			<h1 class="title-block-title">管理画面アクセス制限</h1>
 			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/restrict_admin_page.php">こちら</a></p>
+			<h1 class="title-block-title">管理画面アクセス制限</h1>
 		</div>
 		<div class="title-bottom-text">
 			管理画面にログインしていない接続元IPアドレスから管理ページ（/wp-admin/以降）にアクセスすると、404エラー（Not Found）を返します。<br />

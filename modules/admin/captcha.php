@@ -99,8 +99,8 @@ class CloudSecureWP_Admin_CAPTCHA extends CloudSecureWP_Admin_Common {
 	protected function admin_description(): void {
 		?>
 		<div class="title-block mb-12">
-			<h1 class="title-block-title">画像認証追加</h1>
 			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/captcha.php">こちら</a></p>
+			<h1 class="title-block-title">画像認証追加</h1>
 		</div>
 		<div class="title-bottom-text">
 			画像データ上にランダムに表示される文字の入力を求め、一致しなければ次の画面に進めないようにする機能です。

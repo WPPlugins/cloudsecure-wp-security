@@ -52,7 +52,7 @@ class CloudSecureWP_Admin_Disable_XMLRPC extends CloudSecureWP_Admin_Common {
 				if ( 't' === $this->datas['disable_xmlrpc'] ) {
 					if ( $this->datas['disable_xmlrpc_type'] === $this->constant_settings['disable_xmlrpc_type'][0] ) {
 						if ( $this->disable_xmlrpc->remove_htaccess() ) {
-							$this->messages[] = 'ピンバックの無効化が有効になりました。';
+							$this->messages[] = 'ピンバック無効化機能が有効になりました。';
 						} else {
 							$this->errors[] = self::MESSAGES['error_htaccess_update'];
 							$this->errors[] = 'XML-RPC無効化機能が無効になりました。';
@@ -89,8 +89,8 @@ class CloudSecureWP_Admin_Disable_XMLRPC extends CloudSecureWP_Admin_Common {
 	protected function admin_description(): void {
 		?>
 		<div class="title-block mb-12">
-			<h1 class="title-block-title">XML-RPC無効化</h1>
 			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/disable_xmlrpc.php">こちら</a></p>
+			<h1 class="title-block-title">XML-RPC無効化</h1>
 		</div>
 		<div class="title-bottom-text">
 			XML-RPC機能、またはピンバック機能を無効にし、XML-RPC経由での不正ログインを防ぎます。

@@ -59,9 +59,9 @@ class CloudSecureWP_Admin_Two_Factor_Authentication extends CloudSecureWP_Admin_
 	protected function admin_description(): void {
 		?>
 		<div class="title-block mb-12">
-			<h1 class="title-block-title">2段階認証</h1>
 			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank"
 																href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/two_factor_authentication.php">こちら</a>
+			<h1 class="title-block-title">2段階認証</h1>
 			</p>
 		</div>
 		<div class="title-bottom-text">

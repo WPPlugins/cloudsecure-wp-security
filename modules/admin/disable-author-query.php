@@ -56,8 +56,8 @@ class CloudSecureWP_Admin_Disable_Author_Query extends CloudSecureWP_Admin_Commo
 	protected function admin_description(): void {
 		?>
 		<div class="title-block mb-12">
-			<h1 class="title-block-title">ユーザー名漏えい防止</h1>
 			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/disable_author_query.php">こちら</a></p>
+			<h1 class="title-block-title">ユーザー名漏えい防止</h1>
 		</div>
 		<div class="title-bottom-text">
 			「?author=数字」でのアクセスによるユーザー名の漏えいを防止します。

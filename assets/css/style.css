@@ -77,6 +77,7 @@
 
 /* ページのタイトル */
 .title-block-title {
+	order: -1;
 	padding: 0 !important;
 	width: -moz-fit-content;
 	width: fit-content;
@@ -87,7 +88,7 @@
 /* マニュアルページへのテキスト */
 .title-block-small-text {
 	margin: 0 !important;
-	padding-right: 8px;
+	padding-right: 16px;
 	width: -moz-fit-content;
 	width: fit-content;
 	font-size: 13px;
@@ -141,6 +142,10 @@
 	background-color: #fff;
 	font-size: 14px;
 	line-height: 1.5;
+}
+
+#cloudsecure-wp-security .notice {
+	width: 100%;
 }
 
 #cloudsecure-wp-security .error-box:last-child,

@@ -108,8 +108,8 @@ class CloudSecureWP_Admin_Rename_Login_Page extends CloudSecureWP_Admin_Common {
 	protected function admin_description(): void {
 		?>
 		<div class="title-block mb-12">
-			<h1 class="title-block-title">ログインURL変更</h1>
 			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/rename_login_page.php">こちら</a></p>
+			<h1 class="title-block-title">ログインURL変更</h1>
 		</div>
 		<div class="title-bottom-text">
 			ログインURL（wp-login.php）を変更します。<br />

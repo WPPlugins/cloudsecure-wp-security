@@ -17,6 +17,7 @@ class CloudSecureWP_Admin_Update_Notice extends CloudSecureWP_Admin_Common {
 	 */
 	public function prepare_view_data(): void {
 		$this->datas = $this->update_notice->get_settings();
+		$flag_cron_error = false;
 
 		if ( ! empty( $_POST ) && check_admin_referer( $this->update_notice->get_feature_key() . '_csrf' ) ) {
 
@@ -37,9 +38,9 @@ class CloudSecureWP_Admin_Update_Notice extends CloudSecureWP_Admin_Common {
 							$cron_error = $this->update_notice->check_cron_error();
 
 							if ( '' !== $cron_error ) {
-								$this->errors[] = $cron_error;
-								$tmp            = 'f';
-								$this->update_notice->remove_cron();
+								$this->errors[]  = $cron_error;
+								$tmp             = 'f';
+								$flag_cron_error = true;
 							}
 						}
 
@@ -83,6 +84,10 @@ class CloudSecureWP_Admin_Update_Notice extends CloudSecureWP_Admin_Common {
 				}
 
 				$this->update_notice->save_settings( $this->datas );
+
+			} elseif ( $flag_cron_error === true ) {
+				$this->update_notice->remove_cron();
+				$this->update_notice->save_settings( $this->datas );
 			}
 		}
 
@@ -95,8 +100,8 @@ class CloudSecureWP_Admin_Update_Notice extends CloudSecureWP_Admin_Common {
 	protected function admin_description(): void {
 		?>
 		<div class="title-block mb-12">
-			<h1 class="title-block-title">アップデート通知</h1>
 			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/update_notification.php">こちら</a></p>
+			<h1 class="title-block-title">アップデート通知</h1>
 		</div>
 		<div class="title-bottom-text">
 			WordPress、プラグイン、テーマの更新が必要になったとき、管理者にメールで通知します。<br />

@@ -65,8 +65,8 @@ class CloudSecureWP_Admin_Login_Log extends CloudSecureWP_Admin_Common {
 	protected function admin_description(): void {
 		?>
 				<div class="title-block mb-12">
-					<h1 class="title-block-title">ログイン履歴</h1>
 					<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/login_log.php">こちら</a></p>
+					<h1 class="title-block-title">ログイン履歴</h1>
 				</div>
 				<div class="title-bottom-text">
 					管理画面にログインした履歴を表示します。

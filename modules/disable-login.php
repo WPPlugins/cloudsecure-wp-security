@@ -6,7 +6,7 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 	private const KEY_DURATION       = self::KEY_FEATURE . '_duration';
 	private const INTERVAL_VALUES    = array( '5', '15', '30' );    // 秒 .
 	private const LIMIT_VALUES       = array( '5', '15', '30' );    // 回 .
-	private const DURATION_VALUES    = array( '60', '180', '300' ); // 秒 .
+	private const DURATION_VALUES    = array( '60', '180', '300', '600', '3600' ); // 秒 .
 	private const LOGIN_EXPIRED_HOUR = 24;
 	private const TABLE_NAME         = 'cloudsecurewp_login';
 	private const ERROR_CODE         = 'cloudsecurewp_disable_login_error';
