@@ -385,7 +385,7 @@ class CloudSecureWP_Update_Notice extends CloudSecureWP_Common {
 	 * cron 設定
 	 */
 	public function set_cron(): void {
-		if ( false === wp_get_schedule( self::KEY_CRON ) ) {
+		if ( false === wp_get_scheduled_event( self::KEY_CRON ) ) {
 			wp_schedule_event( time(), 'daily', self::KEY_CRON );
 		}
 	}

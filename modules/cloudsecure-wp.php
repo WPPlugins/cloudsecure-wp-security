@@ -114,6 +114,10 @@ class CloudSecureWP extends CloudSecureWP_Common {
 				$this->server_error_notification->deactivate();
 			}
 		} else {
+			if ( $this->server_error_notification->is_enabled() ) {
+				add_filter( 'wp_php_error_args', array( $this->server_error_notification, 'notification' ), 10, 2 );
+			}
+			
 			add_action( 'wp_login', array( $this->login_log, 'wp_login' ), 1, 1 );
 			add_action( 'xmlrpc_call', array( $this->login_log, 'xmlrpc_call' ), 10 );
 			add_action( 'wp_login_failed', array( $this->login_log, 'wp_login_failed' ), 20, 1 );
@@ -177,6 +181,7 @@ class CloudSecureWP extends CloudSecureWP_Common {
 			}
 
 			if ( $this->update_notice->is_enabled() ) {
+				$this->update_notice->set_cron();
 				add_action( $this->update_notice->get_cron_key(), array( $this->update_notice, 'update_notice' ) );
 			}
 
@@ -208,10 +213,6 @@ class CloudSecureWP extends CloudSecureWP_Common {
 			if ( $this->two_factor_authentication->is_enabled() && 'xmlrpc.php' !== basename( $_SERVER['SCRIPT_NAME'] ) && ! is_admin() ) {
 				add_action( 'wp_login', array( $this->two_factor_authentication, 'wp_login' ), 0, 2 );
 				add_action( 'wp_login', array( $this->two_factor_authentication, 'redirect_if_not_two_factor_authentication_registered' ), 10, 2 );
-			}
-
-			if ( $this->server_error_notification->is_enabled() ) {
-				add_filter( 'wp_php_error_args', array( $this->server_error_notification, 'notification' ), 10, 2 );
 			}
 		}
 
