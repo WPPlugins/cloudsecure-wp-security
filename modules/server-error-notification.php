@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Server_Error_Notification extends CloudSecureWP_Common {
 	private const KEY_FEATURE = 'server_error_notification';
 	private const TABLE_NAME  = 'cloudsecurewp_server_error';

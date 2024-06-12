@@ -17,6 +17,11 @@
  * Requires PHP: 7.4
  */
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 define( 'CLOUDSECUREWP_REALLYSIMPLECAPTCHA_VERSION', '2.2' );
 
 class CloudSecureWP_ReallySimpleCaptcha {

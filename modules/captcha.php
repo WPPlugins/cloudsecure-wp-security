@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_CAPTCHA extends CloudSecureWP_Common {
 	private const KEY_FEATURE           = 'captcha';
 	private const KEY_LOGIN             = self::KEY_FEATURE . '_login';

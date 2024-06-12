@@ -217,7 +217,7 @@ class CloudSecureWP extends CloudSecureWP_Common {
 		}
 
 		if ( is_admin() ) {
-			if ( 'rename_login_page' === sanitize_text_field( $_GET['page'] ?? '' ) ) {
+			if ( 'cloudsecurewp_rename_login_page' === sanitize_text_field( $_GET['page'] ?? '' ) ) {
 				ob_start();
 			}
 
@@ -280,22 +280,22 @@ class CloudSecureWP extends CloudSecureWP_Common {
 		$slug = 'cloudsecurewp';
 		add_menu_page( $this->info['plugin_name'], $this->info['plugin_name'], 'manage_options', $slug, array( $this, 'dashboard' ), $this->info['plugin_url'] . 'assets/images/plugin-icon.png' );
 		add_submenu_page( $slug, 'ダッシュボード', 'ダッシュボード', 'manage_options', $slug, array( $this, 'dashboard' ) );
-		add_submenu_page( $slug, 'ログイン無効化', 'ログイン無効化', 'manage_options', 'disable_login', array( $this, 'm_disable_login' ) );
-		add_submenu_page( $slug, 'ログインURL変更', 'ログインURL変更', 'manage_options', 'rename_login_page', array( $this, 'm_rename_login_page' ) );
-		add_submenu_page( $slug, 'ログインエラーメッセージ統一', 'ログインエラーメッセージ統一', 'manage_options', 'unify_messages', array( $this, 'm_unify_messages' ) );
-		add_submenu_page( $slug, '管理画面アクセス制限', '管理画面アクセス制限', 'manage_options', 'restrict_admin_page', array( $this, 'm_restrict_admin_page' ) );
-		add_submenu_page( $slug, 'ユーザー名漏えい防止', 'ユーザー名漏えい防止', 'manage_options', 'disable_author_query', array( $this, 'm_disable_author_query' ) );
-		add_submenu_page( $slug, 'XML-RPC無効化', 'XML-RPC無効化', 'manage_options', 'disable_xmlrpc', array( $this, 'm_disable_xmlrpc' ) );
-		add_submenu_page( $slug, 'REST API無効化', 'REST API無効化', 'manage_options', 'disable_restapi', array( $this, 'm_disable_restapi' ) );
-		add_submenu_page( $slug, '画像認証追加', '画像認証追加', 'manage_options', 'captcha', array( $this, 'm_captcha' ) );
-		add_submenu_page( $slug, '2段階認証', '2段階認証', 'manage_options', 'two_factor_authentication', array( $this, 'm_two_factor_authentication' ) );
-		add_submenu_page( $slug, 'ログイン通知', 'ログイン通知', 'manage_options', 'login_notification', array( $this, 'm_login_notification' ) );
-		add_submenu_page( $slug, 'アップデート通知', 'アップデート通知', 'manage_options', 'update_notification', array( $this, 'm_update_notice' ) );
-		add_submenu_page( $slug, 'サーバーエラー通知', 'サーバーエラー通知', 'manage_options', 'server_error_notification', array( $this, 'm_server_error_notification' ) );
-		add_submenu_page( $slug, 'ログイン履歴', 'ログイン履歴', 'manage_options', 'login_log', array( $this, 'm_login_log' ) );
+		add_submenu_page( $slug, 'ログイン無効化', 'ログイン無効化', 'manage_options', $slug . '_disable_login', array( $this, 'm_disable_login' ) );
+		add_submenu_page( $slug, 'ログインURL変更', 'ログインURL変更', 'manage_options', $slug . '_rename_login_page', array( $this, 'm_rename_login_page' ) );
+		add_submenu_page( $slug, 'ログインエラーメッセージ統一', 'ログインエラーメッセージ統一', 'manage_options', $slug . '_unify_messages', array( $this, 'm_unify_messages' ) );
+		add_submenu_page( $slug, '管理画面アクセス制限', '管理画面アクセス制限', 'manage_options', $slug . '_restrict_admin_page', array( $this, 'm_restrict_admin_page' ) );
+		add_submenu_page( $slug, 'ユーザー名漏えい防止', 'ユーザー名漏えい防止', 'manage_options', $slug . '_disable_author_query', array( $this, 'm_disable_author_query' ) );
+		add_submenu_page( $slug, 'XML-RPC無効化', 'XML-RPC無効化', 'manage_options', $slug . '_disable_xmlrpc', array( $this, 'm_disable_xmlrpc' ) );
+		add_submenu_page( $slug, 'REST API無効化', 'REST API無効化', 'manage_options', $slug . '_disable_restapi', array( $this, 'm_disable_restapi' ) );
+		add_submenu_page( $slug, '画像認証追加', '画像認証追加', 'manage_options', $slug . '_captcha', array( $this, 'm_captcha' ) );
+		add_submenu_page( $slug, '2段階認証', '2段階認証', 'manage_options', $slug . '_two_factor_authentication', array( $this, 'm_two_factor_authentication' ) );
+		add_submenu_page( $slug, 'ログイン通知', 'ログイン通知', 'manage_options', $slug . '_login_notification', array( $this, 'm_login_notification' ) );
+		add_submenu_page( $slug, 'アップデート通知', 'アップデート通知', 'manage_options', $slug . '_update_notification', array( $this, 'm_update_notice' ) );
+		add_submenu_page( $slug, 'サーバーエラー通知', 'サーバーエラー通知', 'manage_options', $slug . '_server_error_notification', array( $this, 'm_server_error_notification' ) );
+		add_submenu_page( $slug, 'ログイン履歴', 'ログイン履歴', 'manage_options', $slug . '_login_log', array( $this, 'm_login_log' ) );
 
 		if ( $this->two_factor_authentication->is_enabled_on_screen() ) {
-			add_menu_page( 'デバイス登録', '2段階認証', 'read', 'two_factor_authentication_registration', array( $this, 'm_two_factor_authentication_registration' ), 'dashicons-lock', 72 );
+			add_menu_page( 'デバイス登録', '2段階認証', 'read', $slug . '_two_factor_authentication_registration', array( $this, 'm_two_factor_authentication_registration' ), 'dashicons-lock', 72 );
 		}
 	}
 

@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Server_Error_Notification extends CloudSecureWP_Admin_Common {
 	private $server_error_notification;
 

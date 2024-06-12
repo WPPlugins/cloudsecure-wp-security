@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Rename_Login_Page extends CloudSecureWP_Common {
 	private const KEY_FEATURE          = 'rename_login_page';
 	private const KEY_NAME             = self::KEY_FEATURE . '_name';

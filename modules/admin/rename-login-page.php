@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Rename_Login_Page extends CloudSecureWP_Admin_Common {
 	private $rename_login_page;
 	private $page_url;
@@ -6,7 +11,7 @@ class CloudSecureWP_Admin_Rename_Login_Page extends CloudSecureWP_Admin_Common {
 	function __construct( array $info, CloudSecureWP_Rename_Login_Page $rename_login_page ) {
 		parent::__construct( $info );
 		$this->rename_login_page = $rename_login_page;
-		$this->page_url          = admin_url( 'admin.php?page=rename_login_page' );
+		$this->page_url          = admin_url( 'admin.php?page=cloudsecurewp_rename_login_page' );
 		$this->prepare_view_data();
 		$this->render();
 	}

@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Login_Log extends CloudSecureWP_Common {
 	private const KEY_FEATURE     = 'login_log';
 	private const KEY_CONDITIONS  = self::KEY_FEATURE . '_conditions';

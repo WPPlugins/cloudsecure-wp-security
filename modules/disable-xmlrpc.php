@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Disable_XMLRPC extends CloudSecureWP_Common {
 	private const KEY_FEATURE         = 'disable_xmlrpc';
 	private const KEY_TYPE            = self::KEY_FEATURE . '_type';

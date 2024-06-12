@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Common extends CloudSecureWP_Common {
 	protected $datas;
 	protected $messages;

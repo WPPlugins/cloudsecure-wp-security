@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Unify_Messages extends CloudSecureWP_Common {
 	private const KEY_FEATURE   = 'unify_messages';
 	private const ERROR_MESSAGE = '入力に誤りがあります';

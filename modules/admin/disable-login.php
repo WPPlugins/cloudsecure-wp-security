@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Disable_Login extends CloudSecureWP_Admin_Common {
 	private $disable_login;
 	private $constant_settings;

@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Restrict_Admin_Page extends CloudSecureWP_Common {
 	private const KEY_FEATURE   = 'restrict_admin_page';
 	private const KEY_PATHS     = self::KEY_FEATURE . '_paths';

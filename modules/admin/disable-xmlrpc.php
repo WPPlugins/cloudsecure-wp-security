@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Disable_XMLRPC extends CloudSecureWP_Admin_Common {
 	private $disable_xmlrpc;
 	private $constant_settings;

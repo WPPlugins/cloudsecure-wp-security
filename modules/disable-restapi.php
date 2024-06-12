@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Disable_RESTAPI extends CloudSecureWP_Common {
 	private const KEY_FEATURE     = 'disable_rest_api';
 	private const KEY_EXCLUDE     = self::KEY_FEATURE . '_exclude';

@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Update_Notice extends CloudSecureWP_Admin_Common {
 	private $update_notice;
 	private $constant_settings;

@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Config extends CloudSecureWP_Common {
 	private const OPTION_KEY = 'cloudsecurewp_config';
 	private $conf;

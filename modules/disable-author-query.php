@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Disable_Author_Query extends CloudSecureWP_Common {
 	private const KEY_FEATURE = 'disable_author_query';
 	private $config;

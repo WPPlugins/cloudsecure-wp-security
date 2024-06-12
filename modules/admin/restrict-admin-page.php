@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Restrict_Admin_Page extends CloudSecureWP_Admin_Common {
 	private $restrict_admin_page;
 
@@ -58,7 +62,7 @@ class CloudSecureWP_Admin_Restrict_Admin_Page extends CloudSecureWP_Admin_Common
 						$this->restrict_admin_page->save_settings( $this->datas );
 					}
 				} elseif ( $this->restrict_admin_page->remove_htaccess() ) {
-						$this->messages[] = '管理画面アクセス制限管理画面アクセス制限機能が無効になりました。';
+						$this->messages[] = '管理画面アクセス制限機能が無効になりました。';
 				} else {
 					$this->errors[] = self::MESSAGES['error_htaccess_update'];
 				}

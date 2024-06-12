@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Disable_RESTAPI extends CloudSecureWP_Admin_Common {
 	private $disable_restapi;
 	private $active_plugin_list = '';

@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Login_Notification extends CloudSecureWP_Common {
 	private const KEY_FEATURE    = 'login_notification';
 	private const KEY_SUBJECT    = self::KEY_FEATURE . '_subject';

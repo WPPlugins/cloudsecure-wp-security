@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Unify_Messages extends CloudSecureWP_Admin_Common {
 	private $unify_messages;
 

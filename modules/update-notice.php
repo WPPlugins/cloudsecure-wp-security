@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Update_Notice extends CloudSecureWP_Common {
 	private const KEY_FEATURE         = 'update_notice';
 	private const KEY_WP              = self::KEY_FEATURE . '_wp';

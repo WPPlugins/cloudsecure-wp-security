@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
 	private const FILE_PATH = ABSPATH . '.htaccess';
 	private const TAG_PLUGIN_SETTINGS = 'CloudSecure WP Security Settings';

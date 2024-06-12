@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 	private const KEY_FEATURE        = 'disable_login';
 	private const KEY_INTERVAL       = self::KEY_FEATURE . '_interval';

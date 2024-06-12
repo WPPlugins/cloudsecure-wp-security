@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Disable_Author_Query extends CloudSecureWP_Admin_Common {
 	private $disable_author_query;
 

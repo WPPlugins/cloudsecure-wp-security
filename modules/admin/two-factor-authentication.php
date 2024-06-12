@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Two_Factor_Authentication extends CloudSecureWP_Admin_Common {
 	private $two_factor_authentication;
 

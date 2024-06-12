@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Login_Notification extends CloudSecureWP_Admin_Common {
 	private $login_notification;
 

@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CloudSecureWP_Admin_Login_Log extends CloudSecureWP_Admin_Common {
 	private $login_log;
 	private $login_log_table;
@@ -50,7 +54,7 @@ class CloudSecureWP_Admin_Login_Log extends CloudSecureWP_Admin_Common {
 					}
 				}
 			}
-		} elseif ( false !== strpos( $referer, 'page=login_log' ) ) {
+		} elseif ( false !== strpos( $referer, 'page=cloudsecurewp_login_log' ) ) {
 			$conditions = $this->login_log_table->get_conditions();
 		}
 
