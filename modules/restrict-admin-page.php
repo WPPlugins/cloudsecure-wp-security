@@ -187,6 +187,14 @@ class CloudSecureWP_Restrict_Admin_Page extends CloudSecureWP_Common {
 			}
 		}
 
+		$client_ip = $this->get_client_ip();
+
+		if ( false !== filter_var( $client_ip, FILTER_VALIDATE_IP ) ) {
+			if ( false === in_array( $client_ip, $allowed_ips) ) {
+				$allowed_ips[] = $client_ip;
+			}
+		}
+
 		$success_rows = $this->disable_login->get_rows_status_success();
 		foreach ( $success_rows as $success_row ) {
 			$tmp_ip = trim( $success_row['ip'] );
