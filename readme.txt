@@ -3,7 +3,7 @@ Contributors: cloudsecure
 Tags: security, login lock, brute force, anti-spam, waf
 Requires at least: 5.3.15
 Tested up to: 6.5
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,9 @@ WordPress、プラグイン、テーマの更新が必要になったとき、�
 [CloudSecure WP Security FAQ](https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/faq.php)
 
 == Changelog ==
+
+= 1.2.6 =
+* ログインURL変更機能に関する不具合を修正
 
 = 1.2.5 =
 * 軽微な修正

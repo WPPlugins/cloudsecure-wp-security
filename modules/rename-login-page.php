@@ -236,6 +236,18 @@ class CloudSecureWP_Rename_Login_Page extends CloudSecureWP_Common {
 	}
 
 	/**
+	 * wp-register.phpのアクセスを404にリダイレクト
+	 */
+	public function wp_register_404() {
+		$request_uri = sanitize_url( $_SERVER['REQUEST_URI'] ?? '' );
+
+		if ( false !== strpos( $request_uri, 'wp-register.php' ) ) {
+			wp_safe_redirect( home_url( self::PAGE_404 ) );
+			exit;
+		}
+	}
+
+	/**
 	 * ログインページ名を書き換え
 	 *
 	 * @param string $uri
