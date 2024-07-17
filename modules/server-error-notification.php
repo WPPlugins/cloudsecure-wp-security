@@ -139,7 +139,7 @@ class CloudSecureWP_Server_Error_Notification extends CloudSecureWP_Common {
 		$constants = $constants['Core'] ?? $constants['internal'];
 
 		foreach ( $constants as $constant => $value ) {
-			if ( str_starts_with( $constant, 'E_' ) && $error_type === $value ) {
+			if ( 0 === strpos( $constant, 'E_' ) && $error_type === $value ) {
 				return $constant;
 			}
 		}
@@ -208,22 +208,24 @@ class CloudSecureWP_Server_Error_Notification extends CloudSecureWP_Common {
 		global $wpdb;
 		$table_name = $this->get_table_name();
 		$table      = $wpdb->get_var( "SHOW TABLES LIKE '{$table_name}'" );
+		$charset_collate = $wpdb->get_charset_collate();
 
-		if( is_null( $table ) ) {
-			$charset_collate = $wpdb->get_charset_collate();
+		$sql = "CREATE TABLE {$table_name} ( 
+			id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, 
+			type VARCHAR( 31 ) NOT NULL DEFAULT 0, 
+			message VARCHAR( 65535 ) NOT NULL DEFAULT '', 
+			file VARCHAR( 65535 ) NOT NULL DEFAULT '', 
+			line INT NOT NULL DEFAULT 0, 
+			created_at DATETIME, 
+			UNIQUE KEY id ( id ) 
+			) {$charset_collate}";
 
-			$sql = "CREATE TABLE {$table_name} ( 
-				id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, 
-				type VARCHAR( 31 ) NOT NULL DEFAULT 0, 
-				message VARCHAR( 65535 ) NOT NULL DEFAULT '', 
-				file VARCHAR( 65535 ) NOT NULL DEFAULT '', 
-				line INT NOT NULL DEFAULT 0, 
-				created_at DATETIME, 
-				UNIQUE KEY id ( id ) 
-				) {$charset_collate}";
-
+		if( ! is_null( $table ) ) {
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 			dbDelta( $sql );
+
+		} else {
+			$wpdb->query( $sql );
 		}
 	}
 

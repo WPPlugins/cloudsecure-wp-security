@@ -146,6 +146,10 @@ class CloudSecureWP extends CloudSecureWP_Common {
 				} else {
 					$this->rename_login_page->deactivate();
 				}
+			} else {
+				if ( $this->htaccess->setting_tag_exists( $this->rename_login_page->get_feature_key() ) ) {
+					$this->rename_login_page->deactivate();
+				}
 			}
 
 			if ( $this->unify_messages->is_enabled() ) {
@@ -159,17 +163,29 @@ class CloudSecureWP extends CloudSecureWP_Common {
 				} else {
 					$this->restrict_admin_page->deactivate();
 				}
+			} else {
+				if ( $this->htaccess->setting_tag_exists( $this->restrict_admin_page->get_feature_key() ) ) {
+					$this->restrict_admin_page->deactivate();
+				}
 			}
 
 			if ( $this->disable_xmlrpc->is_enabled() ) {
 				if ( $this->disable_xmlrpc->is_pingback_disabled() ) {
-					add_filter( 'xmlrpc_methods', array( $this->disable_xmlrpc, 'xmlrpc_methods' ) );
+					if ( $this->htaccess->setting_tag_exists( $this->disable_xmlrpc->get_feature_key() ) ) {
+						$this->disable_xmlrpc->deactivate();
+					} else {
+						add_filter( 'xmlrpc_methods', array( $this->disable_xmlrpc, 'xmlrpc_methods' ) );
+					}
 				}
 
 				if ( $this->disable_xmlrpc->is_xmlrpc_disabled() ) {
 					if ( ! $this->htaccess->setting_tag_exists( $this->disable_xmlrpc->get_feature_key() ) ) {
 						$this->disable_xmlrpc->deactivate();
 					}
+				}
+			} else {
+				if ( $this->htaccess->setting_tag_exists( $this->disable_xmlrpc->get_feature_key() ) ) {
+					$this->disable_xmlrpc->deactivate();
 				}
 			}
 

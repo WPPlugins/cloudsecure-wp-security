@@ -25,7 +25,7 @@ class CloudSecureWP_Server_Error_Table extends WP_List_Table {
 		list( $this->items, $total_items ) = $this->server_error_notification->get_server_errors( $orderby, $order, $per_page, $offset );
 		$this->_column_headers             = array(
 			$this->get_columns(),
-			array(),
+			$this->get_hidden_columns(),
 			$this->get_sortable_columns(),
 		);
 
@@ -44,16 +44,24 @@ class CloudSecureWP_Server_Error_Table extends WP_List_Table {
 			'message'    => 'メッセージ',
 			'file'       => 'ファイル',
 			'line'       => '行',
+			'id'         => 'ID',
+		);
+	}
+
+	public function get_hidden_columns() : array {
+		return array(
+			'id',
 		);
 	}
 
 	public function get_sortable_columns(): array {
 		return array(
-			'created_at' => array( 'created_at' ),
-			'type'       => array( 'type' ),
-			'message'    => array( 'message' ),
-			'file'       => array( 'file' ),
-			'line'       => array( 'line' ),
+			'created_at' => array( 'created_at', false ),
+			'type'       => array( 'type', false ),
+			'message'    => array( 'message', false ),
+			'file'       => array( 'file', false ),
+			'line'       => array( 'line', false ),
+			'id'         => array( 'id', false ),
 		);
 	}
 
