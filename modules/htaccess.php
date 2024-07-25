@@ -5,12 +5,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
-	private const FILE_PATH = ABSPATH . '.htaccess';
+	private const FILE_PATH           = ABSPATH . '.htaccess';
 	private const TAG_PLUGIN_SETTINGS = 'CloudSecure WP Security Settings';
-	private const TAG_WP_SETTINGS = 'WordPress';
-	private const TAG_PREFIX_START = '# BEGIN ';
-	private const TAG_PREFIX_END = '# END ';
-	private $htaccess_enabled = null;
+	private const TAG_WP_SETTINGS     = 'WordPress';
+	private const TAG_PREFIX_START    = '# BEGIN ';
+	private const TAG_PREFIX_END      = '# END ';
+	private $htaccess_enabled         = null;
 
 	function __construct( array $info ) {
 		parent::__construct( $info );
@@ -18,6 +18,7 @@ class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
 
 	/**
 	 * .htaccessファイルの存在確認
+	 *
 	 * @return bool
 	 */
 	private function is_exists(): bool {
@@ -29,6 +30,7 @@ class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
 
 	/**
 	 * .htaccessファイルコンテンツ取得
+	 *
 	 * @return string
 	 */
 	private function load_contents(): string {
@@ -45,6 +47,7 @@ class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
 
 	/**
 	 * .htaccessファイルコンテンツを上書き
+	 *
 	 * @param string $contents
 	 * @return bool
 	 */
@@ -59,6 +62,7 @@ class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
 
 	/**
 	 * .htaccessファイルの有効判定
+	 *
 	 * @return bool
 	 */
 	public function is_enabled(): bool {
@@ -75,6 +79,7 @@ class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
 
 	/**
 	 * htaccess用設定のマッチパターンを取得
+	 *
 	 * @param string $tag
 	 * @return string
 	 */
@@ -91,6 +96,7 @@ class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
 
 	/**
 	 * .htaccessプラグイン設定の存在確認
+	 *
 	 * @param string $tag
 	 * @return bool
 	 */
@@ -108,6 +114,7 @@ class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
 
 	/**
 	 * プラグイン設定を.htaccessから削除
+	 *
 	 * @param array<string> $tags
 	 * @return bool
 	 */
@@ -118,7 +125,7 @@ class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
 
 			foreach ( $tags as $tag ) {
 				$pattern = $this->get_setting_pattern( $tag );
-				$tmp = preg_replace( $pattern, '', $tmp );
+				$tmp     = preg_replace( $pattern, '', $tmp );
 			}
 
 			if ( $old === $tmp ) {
@@ -142,10 +149,10 @@ class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
 		$contents = $this->load_contents();
 
 		if ( ! empty( $contents ) ) {
-			$plagin_setting  = self::TAG_PREFIX_START . $this->get_plugin_settings_tag()."\n";
-			$plagin_setting .= self::TAG_PREFIX_END . $this->get_plugin_settings_tag()."\n";
-			$wp_tag_start = self::TAG_PREFIX_START.self::TAG_WP_SETTINGS;
-			$contents = str_replace( $wp_tag_start, $plagin_setting . $wp_tag_start, $contents );
+			$plagin_setting  = self::TAG_PREFIX_START . $this->get_plugin_settings_tag() . "\n";
+			$plagin_setting .= self::TAG_PREFIX_END . $this->get_plugin_settings_tag() . "\n";
+			$wp_tag_start    = self::TAG_PREFIX_START . self::TAG_WP_SETTINGS;
+			$contents        = str_replace( $wp_tag_start, $plagin_setting . $wp_tag_start, $contents );
 
 			if ( false !== $this->save_contents( $contents ) ) {
 				return true;
@@ -156,6 +163,7 @@ class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
 
 	/**
 	 * 各機能用htaccess設定追加
+	 *
 	 * @param string $tag
 	 * @param string $setting
 	 * @return bool
@@ -164,11 +172,11 @@ class CloudSecureWP_Htaccess extends CloudSecureWP_Common {
 		$contents = $this->load_contents();
 
 		if ( ! empty( $contents ) ) {
-			$add_setting  = self::TAG_PREFIX_START . $tag . "\n";
-			$add_setting .= $setting;
-			$add_setting .= self::TAG_PREFIX_END . $tag . "\n";
+			$add_setting    = self::TAG_PREFIX_START . $tag . "\n";
+			$add_setting   .= $setting;
+			$add_setting   .= self::TAG_PREFIX_END . $tag . "\n";
 			$plugin_tag_end = self::TAG_PREFIX_END . $this->get_plugin_settings_tag();
-			$contents = str_replace( $plugin_tag_end, $add_setting . $plugin_tag_end, $contents );
+			$contents       = str_replace( $plugin_tag_end, $add_setting . $plugin_tag_end, $contents );
 
 			if ( false !== $this->save_contents( $contents ) ) {
 				return true;

@@ -83,6 +83,12 @@ class CloudSecureWP_Admin_Disable_RESTAPI extends CloudSecureWP_Admin_Common {
 	 */
 	protected function admin_description(): void {
 		?>
+		<nav>
+			<ul class="breadcrumb">
+				<li class="breadcrumb__list"><a href="?page=cloudsecurewp">ダッシュボード</a></li>
+				<li class="breadcrumb__list">REST API無効化</li>
+			</ul>
+		</nav>
 		<div class="title-block mb-12">
 			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/disable_restapi.php">こちら</a></p>
 			<h1 class="title-block-title">REST API無効化</h1>

@@ -52,7 +52,7 @@ class CloudSecureWP_Admin_Common extends CloudSecureWP_Common {
 	/**
 	 * エラー表示
 	 *
-	 * @param array $error_messages
+	 * @param array $messages
 	 * @return string
 	 */
 	protected function get_error_notices( array $messages ): string {
@@ -80,7 +80,6 @@ class CloudSecureWP_Admin_Common extends CloudSecureWP_Common {
 	/**
 	 * submitボタン取得
 	 *
-	 * @return string
 	 * @param string $view_text
 	 * @return void
 	 */
@@ -146,7 +145,7 @@ class CloudSecureWP_Admin_Common extends CloudSecureWP_Common {
 		}
 
 		$conflict_plugin_name = $this->get_conflict_plugin_name();
-		if ( '' != $conflict_plugin_name ) {
+		if ( '' !== $conflict_plugin_name ) {
 			$this->errors[] = self::MESSAGES['error_conflict_plugin'] . "（{$conflict_plugin_name}）";
 		}
 
@@ -176,10 +175,14 @@ class CloudSecureWP_Admin_Common extends CloudSecureWP_Common {
 		print( '</div>' . "\n" );
 	}
 
-	/* デスクリプション　*/
+	/**
+	 * デスクリプション
+	 */
 	protected function admin_description(): void {}
 
-	/* ページコンテンツ */
+	/**
+	 * ページコンテンツ
+	 */
 	protected function page(): void {}
 
 	/**

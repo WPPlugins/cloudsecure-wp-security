@@ -149,7 +149,7 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 		$table_name = $this->get_table_name();
 		$table      = $wpdb->get_var( "SHOW TABLES LIKE '{$table_name}'" );
 
-		if( is_null( $table ) ) {
+		if ( is_null( $table ) ) {
 			$charset_collate = $wpdb->get_charset_collate();
 
 			$sql = "CREATE TABLE {$table_name} ( 

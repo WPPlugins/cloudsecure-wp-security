@@ -177,12 +177,11 @@ class CloudSecureWP_Restrict_Admin_Page extends CloudSecureWP_Common {
 	 * @return bool
 	 */
 	public function update(): bool {
-		
 		$allowed_ips = array( '127.0.0.1' );
 		$server_ip   = sanitize_text_field( $_SERVER['SERVER_ADDR'] ?? '' );
 
 		if ( false !== filter_var( $server_ip, FILTER_VALIDATE_IP ) ) {
-			if ( false === in_array( $server_ip, $allowed_ips) ) {
+			if ( false === in_array( $server_ip, $allowed_ips ) ) {
 				$allowed_ips[] = $server_ip;
 			}
 		}
@@ -190,7 +189,7 @@ class CloudSecureWP_Restrict_Admin_Page extends CloudSecureWP_Common {
 		$client_ip = $this->get_client_ip();
 
 		if ( false !== filter_var( $client_ip, FILTER_VALIDATE_IP ) ) {
-			if ( false === in_array( $client_ip, $allowed_ips) ) {
+			if ( false === in_array( $client_ip, $allowed_ips ) ) {
 				$allowed_ips[] = $client_ip;
 			}
 		}
@@ -198,7 +197,7 @@ class CloudSecureWP_Restrict_Admin_Page extends CloudSecureWP_Common {
 		$success_rows = $this->disable_login->get_rows_status_success();
 		foreach ( $success_rows as $success_row ) {
 			$tmp_ip = trim( $success_row['ip'] );
-			if ( false === in_array( $tmp_ip, $allowed_ips) ) {
+			if ( false === in_array( $tmp_ip, $allowed_ips ) ) {
 				$allowed_ips[] = $tmp_ip;
 			}
 		}

@@ -46,7 +46,7 @@ class CloudSecureWP_Common {
 	protected function error_log( string $msg, string $tag = '' ): bool {
 		$file_path = $this->info['plugin_path'] . 'log/' . date_i18n( 'Ymd_' ) . 'error.log';
 
-		if ( '' != $tag ) {
+		if ( '' !== $tag ) {
 			$tag = '[' . $tag . '] ';
 		} else {
 			$tag = ' ';
@@ -140,7 +140,7 @@ class CloudSecureWP_Common {
 	/**
 	 * 動作環境チェック
 	 *
-	 * @return void
+	 * @return bool
 	 */
 	public function check_environment(): bool {
 		if ( ! is_multisite() ) {
@@ -168,6 +168,51 @@ class CloudSecureWP_Common {
 	 */
 	public function get_http_referer(): string {
 		return sanitize_url( $_SERVER['HTTP_REFERER'] ?? '' );
+	}
+
+	/**
+	 * クエリ文字列部分を除いた REQUEST_URI 取得
+	 *
+	 * @return string
+	 */
+	public function get_request_uri(): string {
+		$request_uri = '';
+		if ( ! empty( $_SERVER['REQUEST_URI'] ) ) {
+			if ( ! empty( $_SERVER['QUERY_STRING'] ) ) {
+				$request_uri = str_replace( '?' . $_SERVER['QUERY_STRING'], '', $_SERVER['REQUEST_URI'] );
+			} else {
+				$request_uri = $_SERVER['REQUEST_URI'];
+			}
+
+			if ( false === $request_uri ) {
+				$request_uri = '';
+			}
+		}
+
+		return $request_uri;
+	}
+
+	/**
+	 * REQAUEST_HEADER 取得
+	 *
+	 * @return array
+	 */
+	public function get_http_request_headers(): array {
+		$request_headers = array();
+
+		if ( ! empty( $_SERVER ) ) {
+			foreach ( $_SERVER as $key => $value ) {
+				if ( substr( $key, 0, 5 ) === 'HTTP_' ) {
+					$request_headers[ ucwords( str_replace( '_', '-', strtolower( substr( $key, 5 ) ) ), '-' ) ] = $value;
+				}
+			}
+
+			if ( isset( $_SERVER['CONTENT_TYPE'] ) ) {
+				$request_headers['Content-Type'] = $_SERVER['CONTENT_TYPE'];
+			}
+		}
+
+		return $request_headers;
 	}
 
 	/**
@@ -214,6 +259,15 @@ class CloudSecureWP_Common {
 			wp_safe_redirect( home_url( self::PAGE_404 ) );
 		}
 
+		exit;
+	}
+
+	/**
+	 * 403
+	 */
+	public function page403(): void {
+		status_header( 403, 'Forbidden' );
+		nocache_headers();
 		exit;
 	}
 }

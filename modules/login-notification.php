@@ -94,7 +94,6 @@ class CloudSecureWP_Login_Notification extends CloudSecureWP_Common {
 	 * @return string
 	 */
 	private function get_default_body(): string {
-		
 		$text  = "{\$date} {\$time} に {\$user_name} がログインしました。" . "\n";
 		$text .= "" . "\n";
 		$text .= "【ログイン情報】" . "\n";

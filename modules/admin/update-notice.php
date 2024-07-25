@@ -20,7 +20,7 @@ class CloudSecureWP_Admin_Update_Notice extends CloudSecureWP_Admin_Common {
 	 * 画面表示用のデータを準備
 	 */
 	public function prepare_view_data(): void {
-		$this->datas = $this->update_notice->get_settings();
+		$this->datas     = $this->update_notice->get_settings();
 		$flag_cron_error = false;
 
 		if ( ! empty( $_POST ) && check_admin_referer( $this->update_notice->get_feature_key() . '_csrf' ) ) {
@@ -103,6 +103,12 @@ class CloudSecureWP_Admin_Update_Notice extends CloudSecureWP_Admin_Common {
 	 */
 	protected function admin_description(): void {
 		?>
+		<nav>
+			<ul class="breadcrumb">
+				<li class="breadcrumb__list"><a href="?page=cloudsecurewp">ダッシュボード</a></li>
+				<li class="breadcrumb__list">アップデート通知</li>
+			</ul>
+		</nav>
 		<div class="title-block mb-12">
 			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/update_notification.php">こちら</a></p>
 			<h1 class="title-block-title">アップデート通知</h1>

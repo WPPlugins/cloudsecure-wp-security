@@ -59,6 +59,12 @@ class CloudSecureWP_Admin_Unify_Messages extends CloudSecureWP_Admin_Common {
 	 */
 	protected function admin_description(): void {
 		?>
+		<nav>
+			<ul class="breadcrumb">
+				<li class="breadcrumb__list"><a href="?page=cloudsecurewp">ダッシュボード</a></li>
+				<li class="breadcrumb__list">ログインエラーメッセージ統一</li>
+			</ul>
+		</nav>
 		<div class="title-block mb-12">
 			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/unify_messages.php">こちら</a></p>
 			<h1 class="title-block-title">ログインエラーメッセージ統一</h1>

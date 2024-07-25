@@ -62,6 +62,12 @@ class CloudSecureWP_Admin_Two_Factor_Authentication extends CloudSecureWP_Admin_
 	 */
 	protected function admin_description(): void {
 		?>
+		<nav>
+			<ul class="breadcrumb">
+				<li class="breadcrumb__list"><a href="?page=cloudsecurewp">ダッシュボード</a></li>
+				<li class="breadcrumb__list">2段階認証</li>
+			</ul>
+		</nav>
 		<div class="title-block mb-12">
 			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/two_factor_authentication.php">こちら</a></p>
 			<h1 class="title-block-title">2段階認証</h1>
@@ -79,6 +85,14 @@ class CloudSecureWP_Admin_Two_Factor_Authentication extends CloudSecureWP_Admin_
 	protected function page(): void {
 		$all_roles = array_keys( wp_roles()->roles );
 		$roles     = get_option( 'cloudsecurewp_two_factor_authentication_roles', $all_roles );
+		$lastkey   = '';
+
+		if ( ! empty( $all_roles ) ) {
+			end( $all_roles );
+			$lastkey = key( $all_roles );
+			reset( $all_roles );
+		}
+
 		?>
 		<form method="post">
 			<div class="enabled-or-disabled">
@@ -96,7 +110,7 @@ class CloudSecureWP_Admin_Two_Factor_Authentication extends CloudSecureWP_Admin_
 								<input type="checkbox" class="checkbox" id="<?php echo esc_attr( $role ); ?>" name="roles[]"
 										value="<?php echo esc_attr( $role ); ?>"<?php checked( in_array( $role, $roles ) ); ?> />
 								<label for="<?php echo esc_attr( $role ); ?>"><?php echo esc_html_x( ucfirst( $role ), 'User role' ); ?></label>
-								<?php if ( $key !== array_key_last( $all_roles ) ) : ?>
+								<?php if ( $key !== $lastkey ) : ?>
 									<br/>
 								<?php endif; ?>
 							<?php endforeach; ?>

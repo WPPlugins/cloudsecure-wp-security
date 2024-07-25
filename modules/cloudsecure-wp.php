@@ -22,6 +22,11 @@ require_once __DIR__ . '/lib/class-time-based-one-time-password.php';
 require_once __DIR__ . '/login-log.php';
 require_once __DIR__ . '/two-factor-authentication.php';
 require_once __DIR__ . '/server-error-notification.php';
+require_once __DIR__ . '/waf-engine.php';
+require_once __DIR__ . '/waf.php';
+require_once __DIR__ . '/lib/class-waf-rules.php';
+require_once __DIR__ . '/disable-access-system-file.php';
+require_once __DIR__ . '/lib/class-disable-access-system-file-rules.php';
 
 class CloudSecureWP extends CloudSecureWP_Common {
 	private $config;
@@ -39,24 +44,28 @@ class CloudSecureWP extends CloudSecureWP_Common {
 	private $login_log;
 	private $two_factor_authentication;
 	private $server_error_notification;
+	private $waf;
+	private $disable_access_system_file;
 
 	function __construct( array $info ) {
 		parent::__construct( $info );
-		$this->config                    = new CloudSecureWP_Config( $info );
-		$this->htaccess                  = new CloudSecureWP_Htaccess( $info );
-		$this->login_notification        = new CloudSecureWP_Login_Notification( $info, $this->config );
-		$this->disable_login             = new CloudSecureWP_Disable_Login( $info, $this->config );
-		$this->rename_login_page         = new CloudSecureWP_Rename_Login_Page( $info, $this->config, $this->htaccess );
-		$this->unify_messages            = new CloudSecureWP_Unify_Messages( $info, $this->config, $this->disable_login );
-		$this->restrict_admin_page       = new CloudSecureWP_Restrict_Admin_Page( $info, $this->config, $this->htaccess, $this->disable_login );
-		$this->disable_xmlrpc            = new CloudSecureWP_Disable_XMLRPC( $info, $this->config, $this->htaccess );
-		$this->disable_author_query      = new CloudSecureWP_Disable_Author_Query( $info, $this->config );
-		$this->disable_restapi           = new CloudSecureWP_Disable_RESTAPI( $info, $this->config );
-		$this->update_notice             = new CloudSecureWP_Update_Notice( $info, $this->config );
-		$this->captcha                   = new CloudSecureWP_CAPTCHA( $info, $this->config );
-		$this->login_log                 = new CloudSecureWP_Login_Log( $info, $this->config, $this->disable_login );
-		$this->two_factor_authentication = new CloudSecureWP_Two_Factor_Authentication( $info, $this->config, $this->disable_login );
-		$this->server_error_notification = new CloudSecureWP_Server_Error_Notification( $info, $this->config );
+		$this->config                     = new CloudSecureWP_Config( $info );
+		$this->htaccess                   = new CloudSecureWP_Htaccess( $info );
+		$this->login_notification         = new CloudSecureWP_Login_Notification( $info, $this->config );
+		$this->disable_login              = new CloudSecureWP_Disable_Login( $info, $this->config );
+		$this->rename_login_page          = new CloudSecureWP_Rename_Login_Page( $info, $this->config, $this->htaccess );
+		$this->unify_messages             = new CloudSecureWP_Unify_Messages( $info, $this->config, $this->disable_login );
+		$this->restrict_admin_page        = new CloudSecureWP_Restrict_Admin_Page( $info, $this->config, $this->htaccess, $this->disable_login );
+		$this->disable_xmlrpc             = new CloudSecureWP_Disable_XMLRPC( $info, $this->config, $this->htaccess );
+		$this->disable_author_query       = new CloudSecureWP_Disable_Author_Query( $info, $this->config );
+		$this->disable_restapi            = new CloudSecureWP_Disable_RESTAPI( $info, $this->config );
+		$this->update_notice              = new CloudSecureWP_Update_Notice( $info, $this->config );
+		$this->captcha                    = new CloudSecureWP_CAPTCHA( $info, $this->config );
+		$this->login_log                  = new CloudSecureWP_Login_Log( $info, $this->config, $this->disable_login );
+		$this->two_factor_authentication  = new CloudSecureWP_Two_Factor_Authentication( $info, $this->config, $this->disable_login );
+		$this->server_error_notification  = new CloudSecureWP_Server_Error_Notification( $info, $this->config );
+		$this->waf                        = new CloudSecureWP_Waf( $info, $this->config );
+		$this->disable_access_system_file = new CloudSecureWP_Disable_Access_System_File( $info, $this->config );
 	}
 
 	/**
@@ -113,11 +122,27 @@ class CloudSecureWP extends CloudSecureWP_Common {
 			if ( $this->server_error_notification->is_enabled() ) {
 				$this->server_error_notification->deactivate();
 			}
+
+			if ( $this->waf->is_enabled() ) {
+				$this->waf->deactivate();
+			}
+
+			if ( $this->disable_access_system_file->is_enabled() ) {
+				$this->disable_access_system_file->deactivate();
+			}
 		} else {
+			if ( $this->waf->is_enabled() ) {
+				add_action( 'plugins_loaded', array( $this->waf, 'waf' ), 10 );
+			}
+
 			if ( $this->server_error_notification->is_enabled() ) {
 				add_filter( 'wp_php_error_args', array( $this->server_error_notification, 'notification' ), 10, 2 );
 			}
-			
+
+			if ( $this->disable_access_system_file->is_enabled() ) {
+				add_action( 'plugins_loaded', array( $this->disable_access_system_file, 'init' ), 10 );
+			}
+
 			add_action( 'wp_login', array( $this->login_log, 'wp_login' ), 1, 1 );
 			add_action( 'xmlrpc_call', array( $this->login_log, 'xmlrpc_call' ), 10 );
 			add_action( 'wp_login_failed', array( $this->login_log, 'wp_login_failed' ), 20, 1 );
@@ -265,6 +290,8 @@ class CloudSecureWP extends CloudSecureWP_Common {
 		$this->login_log->activate();
 		$this->two_factor_authentication->activate();
 		$this->server_error_notification->activate();
+		$this->waf->activate();
+		$this->disable_access_system_file->activate();
 	}
 
 	/**
@@ -284,6 +311,8 @@ class CloudSecureWP extends CloudSecureWP_Common {
 		$this->captcha->deactivate();
 		$this->two_factor_authentication->deactivate();
 		$this->server_error_notification->deactivate();
+		$this->waf->deactivate();
+		$this->disable_access_system_file->deactivate();
 	}
 
 	/**
@@ -300,12 +329,14 @@ class CloudSecureWP extends CloudSecureWP_Common {
 		add_submenu_page( $slug, 'ログイン無効化', 'ログイン無効化', 'manage_options', $slug . '_disable_login', array( $this, 'm_disable_login' ) );
 		add_submenu_page( $slug, 'ログインURL変更', 'ログインURL変更', 'manage_options', $slug . '_rename_login_page', array( $this, 'm_rename_login_page' ) );
 		add_submenu_page( $slug, 'ログインエラーメッセージ統一', 'ログインエラーメッセージ統一', 'manage_options', $slug . '_unify_messages', array( $this, 'm_unify_messages' ) );
+		add_submenu_page( $slug, '2段階認証', '2段階認証', 'manage_options', $slug . '_two_factor_authentication', array( $this, 'm_two_factor_authentication' ) );
+		add_submenu_page( $slug, '画像認証追加', '画像認証追加', 'manage_options', $slug . '_captcha', array( $this, 'm_captcha' ) );
 		add_submenu_page( $slug, '管理画面アクセス制限', '管理画面アクセス制限', 'manage_options', $slug . '_restrict_admin_page', array( $this, 'm_restrict_admin_page' ) );
+		add_submenu_page( $slug, '設定ファイルアクセス防止', '設定ファイルアクセス防止', 'manage_options', $slug . '_disable_access_system_file', array( $this, 'm_disable_access_system_file' ) );
 		add_submenu_page( $slug, 'ユーザー名漏えい防止', 'ユーザー名漏えい防止', 'manage_options', $slug . '_disable_author_query', array( $this, 'm_disable_author_query' ) );
 		add_submenu_page( $slug, 'XML-RPC無効化', 'XML-RPC無効化', 'manage_options', $slug . '_disable_xmlrpc', array( $this, 'm_disable_xmlrpc' ) );
 		add_submenu_page( $slug, 'REST API無効化', 'REST API無効化', 'manage_options', $slug . '_disable_restapi', array( $this, 'm_disable_restapi' ) );
-		add_submenu_page( $slug, '画像認証追加', '画像認証追加', 'manage_options', $slug . '_captcha', array( $this, 'm_captcha' ) );
-		add_submenu_page( $slug, '2段階認証', '2段階認証', 'manage_options', $slug . '_two_factor_authentication', array( $this, 'm_two_factor_authentication' ) );
+		add_submenu_page( $slug, 'シンプルWAF', 'シンプルWAF', 'manage_options', $slug . '_waf', array( $this, 'm_waf' ) );
 		add_submenu_page( $slug, 'ログイン通知', 'ログイン通知', 'manage_options', $slug . '_login_notification', array( $this, 'm_login_notification' ) );
 		add_submenu_page( $slug, 'アップデート通知', 'アップデート通知', 'manage_options', $slug . '_update_notification', array( $this, 'm_update_notice' ) );
 		add_submenu_page( $slug, 'サーバーエラー通知', 'サーバーエラー通知', 'manage_options', $slug . '_server_error_notification', array( $this, 'm_server_error_notification' ) );
@@ -325,18 +356,20 @@ class CloudSecureWP extends CloudSecureWP_Common {
 		require_once 'admin/dashboard.php';
 
 		$datas = array(
-			$this->login_notification->get_feature_key()   => $this->config->get( $this->login_notification->get_feature_key() ),
-			$this->disable_login->get_feature_key()        => $this->config->get( $this->disable_login->get_feature_key() ),
-			$this->rename_login_page->get_feature_key()    => $this->config->get( $this->rename_login_page->get_feature_key() ),
-			$this->unify_messages->get_feature_key()       => $this->config->get( $this->unify_messages->get_feature_key() ),
-			$this->restrict_admin_page->get_feature_key()  => $this->config->get( $this->restrict_admin_page->get_feature_key() ),
-			$this->disable_xmlrpc->get_feature_key()       => $this->config->get( $this->disable_xmlrpc->get_feature_key() ),
-			$this->disable_author_query->get_feature_key() => $this->config->get( $this->disable_author_query->get_feature_key() ),
-			$this->disable_restapi->get_feature_key()      => $this->config->get( $this->disable_restapi->get_feature_key() ),
-			$this->update_notice->get_feature_key()        => $this->config->get( $this->update_notice->get_feature_key() ),
-			$this->server_error_notification->get_feature_key() => $this->config->get( $this->server_error_notification->get_feature_key() ),
-			$this->captcha->get_feature_key()              => $this->config->get( $this->captcha->get_feature_key() ),
-			$this->two_factor_authentication->get_feature_key() => $this->config->get( $this->two_factor_authentication->get_feature_key() ),
+			$this->login_notification->get_feature_key()         => $this->config->get( $this->login_notification->get_feature_key() ),
+			$this->disable_login->get_feature_key()              => $this->config->get( $this->disable_login->get_feature_key() ),
+			$this->rename_login_page->get_feature_key()          => $this->config->get( $this->rename_login_page->get_feature_key() ),
+			$this->unify_messages->get_feature_key()             => $this->config->get( $this->unify_messages->get_feature_key() ),
+			$this->restrict_admin_page->get_feature_key()        => $this->config->get( $this->restrict_admin_page->get_feature_key() ),
+			$this->disable_xmlrpc->get_feature_key()             => $this->config->get( $this->disable_xmlrpc->get_feature_key() ),
+			$this->disable_author_query->get_feature_key()       => $this->config->get( $this->disable_author_query->get_feature_key() ),
+			$this->disable_restapi->get_feature_key()            => $this->config->get( $this->disable_restapi->get_feature_key() ),
+			$this->update_notice->get_feature_key()              => $this->config->get( $this->update_notice->get_feature_key() ),
+			$this->server_error_notification->get_feature_key()  => $this->config->get( $this->server_error_notification->get_feature_key() ),
+			$this->captcha->get_feature_key()                    => $this->config->get( $this->captcha->get_feature_key() ),
+			$this->two_factor_authentication->get_feature_key()  => $this->config->get( $this->two_factor_authentication->get_feature_key() ),
+			$this->waf->get_feature_key()                        => $this->config->get( $this->waf->get_feature_key() ),
+			$this->disable_access_system_file->get_feature_key() => $this->config->get( $this->disable_access_system_file->get_feature_key() ),
 		);
 
 		new CloudSecureWP_Admin_Dashboard( $this->info, $datas );
@@ -485,9 +518,29 @@ class CloudSecureWP extends CloudSecureWP_Common {
 	}
 
 	/**
+	 * シンプルWAF
+	 *
+	 * @return void
+	 */
+	public function m_waf(): void {
+		require_once 'admin/waf.php';
+		require_once 'admin/waf-table.php';
+		new CloudSecureWP_Admin_Waf( $this->info, $this->waf );
+	}
+
+	/**
+	 * 設定ファイルアクセス防止
+	 *
+	 * @return void
+	 */
+	public function m_disable_access_system_file(): void {
+		require_once 'admin/disable-access-system-file.php';
+		new CloudSecureWP_Admin_Disable_Access_System_File( $this->info, $this->disable_access_system_file );
+	}
+
+	/**
 	 * プラグイン更新時の処理
-	 * 
-	*/
+	 */
 	private function update(): void {
 		$old_version = $this->config->get( 'version' );
 		$now_version = $this->info['version'];
@@ -503,6 +556,11 @@ class CloudSecureWP extends CloudSecureWP_Common {
 		if ( version_compare( $old_version, '1.1.0' ) < 0 ) {
 			$this->two_factor_authentication->activate();
 			$this->server_error_notification->activate();
+		}
+
+		if ( version_compare( $old_version, '1.3.0' ) < 0 ) {
+			$this->waf->activate();
+			$this->disable_access_system_file->activate();
 		}
 
 		$this->config->set( 'version', $now_version );

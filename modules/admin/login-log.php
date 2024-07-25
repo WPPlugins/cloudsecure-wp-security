@@ -68,6 +68,12 @@ class CloudSecureWP_Admin_Login_Log extends CloudSecureWP_Admin_Common {
 	 */
 	protected function admin_description(): void {
 		?>
+		<nav>
+			<ul class="breadcrumb">
+				<li class="breadcrumb__list"><a href="?page=cloudsecurewp">ダッシュボード</a></li>
+				<li class="breadcrumb__list">ログイン履歴</li>
+			</ul>
+		</nav>
 				<div class="title-block mb-12">
 					<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/login_log.php">こちら</a></p>
 					<h1 class="title-block-title">ログイン履歴</h1>

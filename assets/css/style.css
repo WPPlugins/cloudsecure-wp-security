@@ -963,3 +963,91 @@ border: none;
 		padding-right: 8px;
 	}
 }
+
+
+/**
+ * 13.0 シンプルWAFページ
+ *
+ * シンプルWAFページのパーツ
+ */
+
+/* パンくずリスト */
+#cloudsecure-wp-security .breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+}
+/* パンくずリストの要素間に「>」を追加 */
+#cloudsecure-wp-security .breadcrumb__list:not(:last-of-type)::after {
+  content: ">";
+  margin: 0 0.6em;
+}
+
+/* 画面の遷移用ボタン */
+#cloudsecure-wp-security .link-button a {
+	display: inline-block;
+	background-color: #fff;
+	border: solid 1px #2170B0;
+	border-radius: 3px;
+	color: #2170b0;
+	font-size: 14px;
+	font-weight: 400;
+	text-decoration: none;
+	line-height: 32px;
+	height: 32px;
+	padding: 0 20px;
+	margin-bottom: 20px;
+}
+
+#cloudsecure-wp-security .link-button a:hover {
+	background-color: #F2F7FA
+}
+
+#cloudsecure-wp-security .link-button a:focus {
+	border: none;
+}
+
+/* 次ページへ向かう画面遷移用ボタン */
+#cloudsecure-wp-security .link-button.next-page a::after{
+	content: ">";
+  margin: 0 0 0 0.6em;
+}
+
+/* 前ページへ向かう画面遷移用ボタン */
+#cloudsecure-wp-security .link-button.back-page a::before{
+	content: "<";
+  margin: 0 0.6em 0 0;
+}
+
+/* --waf機能画面-- */
+/* 遷移用ボタンと有効無効ボタンの位置調整用 */
+#cloudsecure-wp-security .waf-enabled-or-disabled-and-link-button-flex {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	width: 100%;
+	align-items: start;
+}
+
+/* --waf検知履歴一覧画面-- */
+/* 遷移用ボタンとページング表示の位置調整用 */
+#cloudsecure-wp-security .waf-table-and-link-button a {
+	position: relative;
+}
+
+#cloudsecure-wp-security .waf-link-button-position a {
+	position: absolute;
+	margin-bottom: 13px;
+}
+
+/* 小さい画面だと遷移用ボタンとページング表示が被るため、上下に並ぶよう調整 */
+@media screen and (max-width: 783px) {
+
+	#cloudsecure-wp-security .waf-table-and-link-button a {
+		position:static;
+	}
+
+	#cloudsecure-wp-security .waf-link-button-position a {
+		position: static;
+	}
+}
