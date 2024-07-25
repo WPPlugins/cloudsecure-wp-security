@@ -3,7 +3,7 @@ Contributors: cloudsecure
 Tags: security, login lock, brute force, anti-spam, waf
 Requires at least: 5.3.15
 Tested up to: 6.6
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,13 +106,10 @@ WordPress、プラグイン、テーマの更新が必要になったとき、�
 
 == Changelog ==
 
-= 1.3.1 =
-* 新機能「シンプルWAF」を追加
-* 新機能「設定ファイルアクセス防止」を追加
-* 動作環境外のPHPバージョンに対して、本プラグインのインストールと更新を制限
+= 1.3.2 =
 * 軽微な修正
 
-= 1.3.0 =
+= 1.3.1 =
 * 新機能「シンプルWAF」を追加
 * 新機能「設定ファイルアクセス防止」を追加
 * 動作環境外のPHPバージョンに対して、本プラグインのインストールと更新を制限
