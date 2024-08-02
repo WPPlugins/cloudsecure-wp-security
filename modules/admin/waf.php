@@ -106,7 +106,7 @@ class CloudSecureWP_Admin_Waf extends CloudSecureWP_Admin_Common {
 			</ul>
 		</nav>
 		<div class="title-block mb-12">
-			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/">こちら</a></p>
+			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/waf.php">こちら</a></p>
 			<h1 class="title-block-title">シンプルWAF</h1>
 		</div>
 		<div class="title-bottom-text">
@@ -130,7 +130,7 @@ class CloudSecureWP_Admin_Waf extends CloudSecureWP_Admin_Common {
 			</ul>
 		</nav>
 		<div class="title-block mb-12">
-			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/">こちら</a></p>
+			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/waf.php">こちら</a></p>
 			<h1 class="title-block-title">検知履歴一覧</h1>
 		</div>
 		<div class="title-bottom-text">
@@ -213,22 +213,22 @@ class CloudSecureWP_Admin_Waf extends CloudSecureWP_Admin_Common {
 				table.cloudsecure-wp-security_page_cloudsecurewp_waf{
 					margin: 20px 0;
 				}
-				th.column-access_at {
-					width: 10%;
-				}
-
 				.tablenav {
 					height: 30px;
 					margin: 6px 0 4px;
 					padding-top: 0px;
 				}
 
+				th.column-access_at {
+					width: 13em;
+				}
+
 				th.column-attack {
-					width: 18%;
+					width: 14%;
 				}
 
 				th.column-ip {
-					width: 10%;
+					width: 13em;
 				}
 
 				th.sortable a, th.sorted a {

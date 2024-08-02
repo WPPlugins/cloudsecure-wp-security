@@ -138,7 +138,7 @@ class CloudSecureWP_Admin_Common extends CloudSecureWP_Common {
 			'br'  => array(),
 		);
 
-		wp_enqueue_script( 'cloudsecurewp', $this->info['plugin_url'] . 'assets/js/script.js' );
+		wp_enqueue_script( 'cloudsecurewp', $this->info['plugin_url'] . 'assets/js/script.js', array(), $this->info['version'] );
 
 		if ( is_multisite() ) {
 			$this->errors[] = self::MESSAGES['error_multisite'];

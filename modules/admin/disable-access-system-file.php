@@ -67,7 +67,7 @@ class CloudSecureWP_Admin_Disable_Access_System_File extends CloudSecureWP_Admin
 			</ul>
 		</nav>
 		<div class="title-block mb-12">
-			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security">こちら</a></p>
+			<p class="title-block-small-text">この機能のマニュアルは<a class="title-block-link" target="_blank" href="https://wpplugin.cloudsecure.ne.jp/cloudsecure_wp_security/disable_access_system_file.php">こちら</a></p>
 			<h1 class="title-block-title">設定ファイルアクセス防止</h1>
 		</div>
 		<div class="title-bottom-text">

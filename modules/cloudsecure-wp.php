@@ -321,7 +321,7 @@ class CloudSecureWP extends CloudSecureWP_Common {
 	public function admin_menu(): void {
 		require_once __DIR__ . '/admin/common.php';
 
-		wp_enqueue_style( 'cloudsecurewp', $this->info['plugin_url'] . 'assets/css/style.css' );
+		wp_enqueue_style( 'cloudsecurewp', $this->info['plugin_url'] . 'assets/css/style.css', array(), $this->info['version'] );
 
 		$slug = 'cloudsecurewp';
 		add_menu_page( $this->info['plugin_name'], $this->info['plugin_name'], 'manage_options', $slug, array( $this, 'dashboard' ), $this->info['plugin_url'] . 'assets/images/plugin-icon.png' );

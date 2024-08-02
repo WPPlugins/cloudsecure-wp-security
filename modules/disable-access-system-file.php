@@ -82,8 +82,14 @@ class CloudSecureWP_Disable_Access_System_File extends CloudSecureWP_Waf_Engine 
 	public function init(): void {
 		$waf_rules           = $this->disable_access_system_file_rules->get_waf_rules();
 		$locationmatch_rules = $this->disable_access_system_file_rules->get_locationmatch_rules();
+		$remove_rules        = array(
+			'ajax_editor'    => array( '950005' ),
+			'ajax_customize' => array(),
+			'rest_api'       => array(),
+			'coccon'         => array(),
+		);
 
-		$results = $this->waf_engine( $waf_rules, $locationmatch_rules, self::AVAILABLE_RULES );
+		$results = $this->waf_engine( $waf_rules, $locationmatch_rules, self::AVAILABLE_RULES, $remove_rules );
 
 		if ( $results['is_deny'] ) {
 			$this->page403();

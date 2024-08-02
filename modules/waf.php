@@ -304,8 +304,14 @@ class CloudSecureWP_Waf extends CloudSecureWP_Waf_Engine {
 		$settings            = $this->get_settings();
 		$waf_rules           = $this->waf_rules->get_waf_rules();
 		$locationmatch_rules = $this->waf_rules->get_locationmatch_rules();
+		$remove_rules        = array(
+			'ajax_editor'    => array('950001', '950901', '950004', '950904', '950006', '950906', '950007', '950907', '950908', '950013', 'm340095' ),
+			'ajax_customize' => array( '950904', '950906' ),
+			'rest_api'       => array( '950004' ),
+			'coccon'         => array( '950004' ),
+		);
 
-		$results = $this->waf_engine( $waf_rules, $locationmatch_rules, $settings[ self::KEY_AVAILABLE_RULES ] );
+		$results = $this->waf_engine( $waf_rules, $locationmatch_rules, $settings[ self::KEY_AVAILABLE_RULES ], $remove_rules );
 
 		if ( $results['is_deny'] && $results['is_write_log'] ) {
 			$this->write_log( $results );
