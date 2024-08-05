@@ -420,7 +420,7 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 
 			} else {
 				$parsed_array_key                  = $name . '[' . $key . ']';
-				$parsed_array[ $parsed_array_key ] = $val;
+				$parsed_array[ $parsed_array_key ] = $val ?? '';
 			}
 		}
 		return $parsed_array;
@@ -452,8 +452,12 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 		}
 
 		foreach ( $request_items[ $get_request_item_variable ] as $key => $val ) {
-			switch ( $variable ) {
 
+			if ( !isset( $val ) ) {
+				$val = '';
+			}
+
+			switch ( $variable ) {
 				case self::VARIABLE_ARGS:
 				case self::VARIABLE_REQUEST_COOKIES:
 				case self::VARIABLE_REQUEST_HEADERS:
@@ -613,6 +617,108 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 	return $results;
 	}
 
+
+		/**
+	 * wordpress管理画面での特定の処理に対し、特定のルールを除外する
+	 * 
+	 * @param string $rule_id
+	 * @param array  $request_items
+	 * @param array  $remove_rules
+	 * @return bool
+	 */
+	public function is_remove_rule( $rule_id, $request_items, $remove_rules ): bool {
+		$is_rule_removed = false;
+
+
+
+		// カスタマイズ操作、オートセーブ時の除外
+		if ( preg_match( '/wp-admin\/customize\.php|customize_changeset_uuid/', $_SERVER['HTTP_REFERER'] ?? '' ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['ajax_customize'], true ) ) {
+				if ( isset( $request_items['args']['customize_autosaved'] ) || isset( $request_items['args']['wp_customize'] ) ) {
+					if ( $request_items['args']['customize_autosaved'] === 'on' || $request_items['args']['wp_customize'] === 'on' ) {
+						$is_rule_removed = true;
+					}
+				}
+			}
+
+		// 投稿・編集の操作は特定のルールを除外する
+		} elseif ( preg_match( '/templates|blocks|template-parts|navigation|global-styles|pages|posts|batch/', $request_items['request_filename'] ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['rest_api'], true ) ) {
+				if ( preg_match( '/_locale\=user/', $_SERVER['QUERY_STRING'] ?? '' ) === 1 ) {
+					$is_rule_removed = true;
+				}
+			}
+
+		// nishikiルール除外
+	} elseif ( preg_match( '/wp\/v2\/nishiki_pro_(patterns|content)/', $request_items['request_filename'] ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['rest_api'], true ) ) {
+				if ( preg_match( '/_locale\=user/', $_SERVER['QUERY_STRING'] ?? '' ) === 1 ) {
+					$is_rule_removed = true;
+				}
+			}
+
+		// xeriteルール除外
+		} elseif ( preg_match( '/wp\/v2\/xw_block_patterns/', $request_items['request_filename'] ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['rest_api'], true ) ) {
+				if ( preg_match( '/_locale\=user/', $_SERVER['QUERY_STRING'] ?? '' ) === 1 ) {
+					$is_rule_removed = true;
+				}
+			}
+
+		// cocconルール除外
+	} elseif ( preg_match( '/wp-admin\/admin\.php\?page\=theme-(settings|func-text|ranking|affiliate-tag)/', $_SERVER['HTTP_REFERER'] ?? '' ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['coccon'], true ) ) {
+				if ( isset( $request_items['args']['action'] ) ) {
+					if ( $request_items['args']['action'] === 'new' || $request_items['args']['action'] === 'edit' ) {
+						$is_rule_removed = true;
+					}
+				}
+
+				if ( isset( $request_items['args']['comment_information_message'] ) ) {
+					$is_rule_removed = true;
+				}
+			}
+
+		// コメント編集時の除外
+		} elseif ( preg_match( '/wp-admin\/comment\.php/', $request_items['request_filename'] ?? '' ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['comment'], true ) ) {
+				if ( isset( $request_items['args']['action'] ) ) {
+					if ( $request_items['args']['action'] === 'editedcomment' ) {
+						$is_rule_removed = true;
+					}
+				}
+			}
+
+		// テーマ・プラグインエディターの操作時の除外
+		} elseif ( preg_match( '/wp-admin\/admin-ajax\.php/', $request_items['request_filename'] ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['ajax_editor'], true ) ) {
+				if ( isset( $request_items['args']['_wp_http_referer'] ) ) {
+					if ( preg_match( '/theme-editor(\.php)?|plugin-editor(\.php)?/', $request_items['args']['_wp_http_referer'] ) === 1 ) {
+						$is_rule_removed = true;
+					}
+				}
+
+				// オートセーブ時
+				if ( isset( $request_items['args']['screen_id'] ) ) {
+					if ( preg_match( '/theme-editor(\.php)?|plugin-editor(\.php)?/', $request_items['args']['screen_id'] ) === 1 ) {
+						$is_rule_removed = true;
+					}
+				}
+			}
+		}
+		return $is_rule_removed;
+	}
+
+
+	/**
+	 * waf_engine
+	 *
+	 * @param array $waf_rules
+	 * @param array $locationmatch_rules
+	 * @param int   $available_rules
+	 * @param array $remove_rules
+	 * @return array
+	 */
 	public function waf_engine( $waf_rules, $locationmatch_rules, $available_rules, $remove_rules ): array {
 		$request_items = $this->get_request_items();
 
@@ -654,60 +760,9 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 			}
 
 			// 特定の操作の場合、特定のルールを除外する
-			$is_rule_removed = false;
+			$is_rule_removed = $this->is_remove_rule( $waf_rule['id'], $request_items, $remove_rules );
 
-			if ( in_array( $waf_rule['id'], $remove_rules['ajax_editor'], true ) || in_array( $waf_rule['id'], $remove_rules['ajax_customize'], true ) ) {
-				if ( $request_items['request_filename'] === '/wp-admin/admin-ajax.php' ) {
-					foreach ( $request_items['args'] as $key => $val ) {
-						// テーマファイル・プラグインエディターの操作は特定のルールを除外する
-						if ( $key === '_wp_http_referer' || $key === 'screen_id' ) {
-							if ( preg_match( '/theme-editor(\.php)?|plugin-editor(\.php)?/', $val ) === 1 ) {
-								$is_rule_removed = true;
-								break;
-							}
-						}
 
-						// カスタマイズの操作(ajax)は特定のルールを除外する
-						if ( $key === 'wp_customize' && $val === 'on' ) {
-							$is_rule_removed = true;
-							break;
-						}
-					}
-				}
-			}
-
-			// カスタマイズの操作のオートセーブ時の除外
-			if ( in_array( $waf_rule['id'], $remove_rules['ajax_customize'], true ) ) {
-				if ( preg_match( '/wp-admin\/customize\.php|customize_changeset_uuid/', $_SERVER['HTTP_REFERER'] ?? '' ) === 1 ) {
-					foreach ( $request_items['args'] as $key => $val ) {
-						if ( $key === 'customize_autosaved' && $val === 'on' ) {
-							$is_rule_removed = true;
-							break;
-						}
-					}
-				}
-			}
-
-			// 投稿・編集の操作は特定のルールを除外する
-			if ( preg_match( '/templates|blocks|template-parts|navigation|global-styles|pages|posts|batch/', $_SERVER['REQUEST_URI'] ) === 1 ) {
-				if ( preg_match( '/_locale\=user/', $_SERVER['QUERY_STRING'] ?? '' ) === 1 ) {
-					if ( in_array( $waf_rule['id'], $remove_rules['rest_api'], true ) ) {
-						$is_rule_removed = true;
-					}
-				}
-			}
-
-			// cocconの設定は特定のルールを除外する
-			if ( preg_match( '/wp-admin\/admin\.php\?page\=theme-settings/', $_SERVER['HTTP_REFERER'] ?? '' ) === 1 ) {
-				if ( in_array( $waf_rule['id'], $remove_rules['coccon'], true ) ) {
-					foreach ( $request_items['args'] as $key => $val ) {
-						if ( $key === 'comment_information_message' ) {
-							$is_rule_removed = true;
-							break;
-						}
-					}
-				}
-			}
 
 			if ( $is_rule_removed ) {
 				continue;

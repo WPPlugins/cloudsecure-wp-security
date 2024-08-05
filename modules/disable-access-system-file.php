@@ -86,6 +86,7 @@ class CloudSecureWP_Disable_Access_System_File extends CloudSecureWP_Waf_Engine 
 			'ajax_editor'    => array( '950005' ),
 			'ajax_customize' => array(),
 			'rest_api'       => array(),
+			'comment'        => array(),
 			'coccon'         => array(),
 		);
 
