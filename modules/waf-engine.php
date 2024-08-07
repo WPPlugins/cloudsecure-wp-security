@@ -453,7 +453,7 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 
 		foreach ( $request_items[ $get_request_item_variable ] as $key => $val ) {
 
-			if ( !isset( $val ) ) {
+			if ( ! isset( $val ) ) {
 				$val = '';
 			}
 
@@ -618,9 +618,9 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 	}
 
 
-		/**
-	 * wordpress管理画面での特定の処理に対し、特定のルールを除外する
-	 * 
+	/**
+	 * WordPress管理画面での特定の処理に対し、特定のルールを除外する
+	 *
 	 * @param string $rule_id
 	 * @param array  $request_items
 	 * @param array  $remove_rules
@@ -628,8 +628,6 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 	 */
 	public function is_remove_rule( $rule_id, $request_items, $remove_rules ): bool {
 		$is_rule_removed = false;
-
-
 
 		// カスタマイズ操作、オートセーブ時の除外
 		if ( preg_match( '/wp-admin\/customize\.php|customize_changeset_uuid/', $_SERVER['HTTP_REFERER'] ?? '' ) === 1 ) {
@@ -650,12 +648,12 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 			}
 
 		// nishikiルール除外
-	} elseif ( preg_match( '/wp\/v2\/nishiki_pro_(patterns|content)/', $request_items['request_filename'] ) === 1 ) {
-			if ( in_array( $rule_id, $remove_rules['rest_api'], true ) ) {
-				if ( preg_match( '/_locale\=user/', $_SERVER['QUERY_STRING'] ?? '' ) === 1 ) {
-					$is_rule_removed = true;
+		} elseif ( preg_match( '/wp\/v2\/nishiki_pro_(patterns|content)/', $request_items['request_filename'] ) === 1 ) {
+				if ( in_array( $rule_id, $remove_rules['rest_api'], true ) ) {
+					if ( preg_match( '/_locale\=user/', $_SERVER['QUERY_STRING'] ?? '' ) === 1 ) {
+						$is_rule_removed = true;
+					}
 				}
-			}
 
 		// xeriteルール除外
 		} elseif ( preg_match( '/wp\/v2\/xw_block_patterns/', $request_items['request_filename'] ) === 1 ) {
@@ -665,8 +663,24 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 				}
 			}
 
+		// Lightningルール除外
+		} elseif ( preg_match( '/wp\/v2\/(cta|vk-block-patterns)/', $request_items['request_filename'] ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['rest_api'], true ) ) {
+				if ( preg_match( '/_locale\=user/', $_SERVER['QUERY_STRING'] ?? '' ) === 1 ) {
+					$is_rule_removed = true;
+				}
+			}
+
+		// SWELLルール除外
+		} elseif ( preg_match( '/wp\/v2\/(lp|blog_parts)/', $request_items['request_filename'] ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['rest_api'], true ) ) {
+				if ( preg_match( '/_locale\=user/', $_SERVER['QUERY_STRING'] ?? '' ) === 1 ) {
+					$is_rule_removed = true;
+				}
+			}
+
 		// cocconルール除外
-	} elseif ( preg_match( '/wp-admin\/admin\.php\?page\=theme-(settings|func-text|ranking|affiliate-tag)/', $_SERVER['HTTP_REFERER'] ?? '' ) === 1 ) {
+		} elseif ( preg_match( '/wp-admin\/admin\.php\?page\=theme-(settings|func-text|ranking|affiliate-tag)/', $_SERVER['HTTP_REFERER'] ?? '' ) === 1 ) {
 			if ( in_array( $rule_id, $remove_rules['coccon'], true ) ) {
 				if ( isset( $request_items['args']['action'] ) ) {
 					if ( $request_items['args']['action'] === 'new' || $request_items['args']['action'] === 'edit' ) {
@@ -675,6 +689,24 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 				}
 
 				if ( isset( $request_items['args']['comment_information_message'] ) ) {
+					$is_rule_removed = true;
+				}
+			}
+
+		// emanonルール除外
+		} elseif ( preg_match( '/wp-admin\/admin.php\?page\=emanon_setting_page/', $_SERVER['HTTP_REFERER'] ?? '' ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['emanon'], true ) ) {
+				if ( isset( $request_items['args']['action'] ) ) {
+					if ( $request_items['args']['action'] === 'delete_transients_emanon_setting' ) {
+						$is_rule_removed = true;
+					}
+				}
+			}
+
+		// vkExUnitルール除外
+		} elseif ( preg_match( '/wp-admin\/admin.php\?page\=vkExUnit_main_setting/', $_SERVER['HTTP_REFERER'] ?? '' ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['vkexunit'], true ) ) {
+				if ( preg_match( '/page\=vkExUnit_main_setting/', $_SERVER['QUERY_STRING'] ?? '' ) === 1 ) {
 					$is_rule_removed = true;
 				}
 			}
@@ -761,8 +793,6 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 
 			// 特定の操作の場合、特定のルールを除外する
 			$is_rule_removed = $this->is_remove_rule( $waf_rule['id'], $request_items, $remove_rules );
-
-
 
 			if ( $is_rule_removed ) {
 				continue;

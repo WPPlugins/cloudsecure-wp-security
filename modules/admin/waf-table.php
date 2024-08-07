@@ -56,8 +56,6 @@ class CloudSecureWP_Waf_Table extends WP_List_Table {
 			case 'access_at':
 			case 'attack':
 			case 'ip':
-				return $item[ $column ];
-
 			case 'matched':
 			case 'url':
 				return esc_html( $item[ $column ] );

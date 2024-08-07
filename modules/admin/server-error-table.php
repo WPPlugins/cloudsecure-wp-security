@@ -68,9 +68,9 @@ class CloudSecureWP_Server_Error_Table extends WP_List_Table {
 	public function column_default( $item, $column_name ) {
 		switch ( $column_name ) {
 			case 'message':
-				return nl2br( $item[ $column_name ] );
+				return nl2br( esc_html( $item[ $column_name ] ) );
 			default:
-				return $item[ $column_name ];
+				return esc_html( $item[ $column_name ] );
 		}
 	}
 }

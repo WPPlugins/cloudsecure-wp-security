@@ -71,14 +71,14 @@ class CloudSecureWP_Login_Log_Table extends WP_List_Table {
 
 		switch ( $column ) {
 			case 'status':
-				return $login_status_datas[ $item[ $column ] ];
+				return esc_html( $login_status_datas[ $item[ $column ] ] );
 			case 'method':
-				return $methods[ $item[ $column ] ];
+				return esc_html( $methods[ $item[ $column ] ] );
 			case 'id':
 			case 'name':
 			case 'ip':
 			case 'login_at':
-				return $item[ $column ];
+				return esc_html( $item[ $column ] );
 			default:
 				return '';
 		}

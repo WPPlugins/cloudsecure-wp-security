@@ -303,7 +303,7 @@ border: none;
 }
 
 /* 有効、無効のボタンを囲む */
-.enabled-or-disabled {
+#cloudsecure-wp-security .enabled-or-disabled {
 	display: flex;
 	margin-bottom: 20px;
 	border-radius: 4px;
@@ -312,7 +312,7 @@ border: none;
 	overflow: hidden;
 }
 
-.enabled-or-disabled__btn+label {
+#cloudsecure-wp-security .enabled-or-disabled__btn+label {
 	padding: 0px 18px;
 	height: 32px;
 	background-color: #dbdcdd;
@@ -322,9 +322,10 @@ border: none;
 	line-height: 32px;
 }
 
-.enabled-or-disabled__btn:checked+label {
+#cloudsecure-wp-security .enabled-or-disabled__btn:checked+label {
 	background-color: #329ff1;
 }
+
 
 /* 丸型のラジオボタン */
 .circle-radio+label {

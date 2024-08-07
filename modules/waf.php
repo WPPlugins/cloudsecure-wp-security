@@ -310,6 +310,8 @@ class CloudSecureWP_Waf extends CloudSecureWP_Waf_Engine {
 			'rest_api'       => array( '950004' ),
 			'comment'        => array( '950004' ),
 			'coccon'         => array( '950004' ),
+			'emanon'         => array( '950004', '950001', '950007' ),
+			'vkexunit'       => array( '950004', '950001', '950007' ),
 		);
 
 		$results = $this->waf_engine( $waf_rules, $locationmatch_rules, $settings[ self::KEY_AVAILABLE_RULES ], $remove_rules );
