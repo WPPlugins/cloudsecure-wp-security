@@ -43,7 +43,7 @@
 #cloudsecure-wp-security .header-logo {
 	width: min(100%, 380px);
 	aspect-ratio: 380/42;
-	background-image: url("../images/logo.png");
+	background-image: url("../images/logo.svg");
 	background-size: contain;
 	background-repeat: no-repeat;
 }
@@ -65,7 +65,7 @@
 }
 
 /*　ページのタイトルとマニュアルページへのテキスト*/
-.title-block {
+#cloudsecure-wp-security .title-block {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -76,7 +76,7 @@
 }
 
 /* ページのタイトル */
-.title-block-title {
+#cloudsecure-wp-security .title-block-title {
 	order: -1;
 	padding: 0 !important;
 	width: -moz-fit-content;
@@ -86,7 +86,7 @@
 }
 
 /* マニュアルページへのテキスト */
-.title-block-small-text {
+#cloudsecure-wp-security .title-block-small-text {
 	margin: 0 !important;
 	padding-right: 16px;
 	width: -moz-fit-content;
@@ -95,7 +95,7 @@
 }
 
 /* マニュアルページへのリンク */
-.title-block-link {
+#cloudsecure-wp-security .title-block-link {
 	position: relative;
 	color: #2170b0;
 	text-decoration: underline !important;
@@ -103,7 +103,7 @@
 	outline: 1;
 }
 
-.title-block-link::after {
+#cloudsecure-wp-security .title-block-link::after {
 	position: absolute;
 	top: 50%;
 	right: -4px;
@@ -116,17 +116,17 @@
 }
 
 /* タイトル下のテキスト */
-.title-bottom-text {
+#cloudsecure-wp-security .title-bottom-text {
 	order: 3;
 	font-size: 13px;
 }
 
-.title-bottom-text strong {
+#cloudsecure-wp-security .title-bottom-text strong {
 	font-weight: 700;
 }
 
 /* エラーメッセージと完了メッセージを囲む */
-.error-success-area {
+#cloudsecure-wp-security .error-success-area {
 	order: 2;
 	width: 100%;
 }
@@ -254,7 +254,7 @@ border: none;
 }
 
 /* boxの各行のタイトル */
-.box-row-title {
+#cloudsecure-wp-security .box-row-title {
 	margin-right: 22.5px;
 	width: 227px;
 	color: #1d2327;
@@ -263,28 +263,28 @@ border: none;
 	line-height: 1;
 }
 
-.box-row-title.pt-12 {
+#cloudsecure-wp-security .box-row-title.pt-12 {
 	padding-top: 12px;
 }
 
-.box-row-title a {
+#cloudsecure-wp-security .box-row-title a {
 	color: #1d2327;
 	font-size: 14px;
 	font-weight: 700;
 }
 
-.box-row-title.not-label {
+#cloudsecure-wp-security .box-row-title.not-label {
 	width: 275px;
 }
 
 /* boxの行の内容 */
-.box-row-content {
+#cloudsecure-wp-security .box-row-content {
 	width: calc(100% - 297.5px);
 	font-size: 14px;
 	font-weight: 400;
 }
 
-.box-row-content.radio-btns {
+#cloudsecure-wp-security .box-row-content.radio-btns {
 	min-width: 100px;
 }
 
@@ -328,7 +328,7 @@ border: none;
 
 
 /* 丸型のラジオボタン */
-.circle-radio+label {
+#cloudsecure-wp-security .circle-radio+label {
 	display: inline-block;
 	position: relative;
 	padding-left: 24px;
@@ -337,7 +337,7 @@ border: none;
 	line-height: 1.5;
 }
 
-.circle-radio+label::after {
+#cloudsecure-wp-security .circle-radio+label::after {
 	position: absolute;
 	top: 2px;
 	left: 0;
@@ -348,7 +348,7 @@ border: none;
 	content: "";
 }
 
-.circle-radio+label::before {
+#cloudsecure-wp-security .circle-radio+label::before {
 	display: none;
 	position: absolute;
 	top: 6px;
@@ -360,23 +360,23 @@ border: none;
 	content: "";
 }
 
-.circle-radio:checked+label::before {
+#cloudsecure-wp-security .circle-radio:checked+label::before {
 	display: block;
 }
 
 /* 変更を保存のボタン */
-#submit-btn-area .button {
+#cloudsecure-wp-security #submit-btn-area .button {
 	border: none;
 	border-radius: 3px;
 	height: 32px;
-	background-color: #0f8fef;
+	background-color: #0f8fef !important;
 	color: #fff;
 	font-size: 14px;
 	font-weight: 400;
 	line-height: 32px;
 }
 
-#submit-btn-area .button:hover{
+#cloudsecure-wp-security #submit-btn-area .button:hover{
 	background-color: #0A68AE;
 }
 
@@ -493,7 +493,7 @@ border: none;
 }
 
 /* 変更後のログインurlの入力欄 */
-.rename-login-page-name-input {
+#cloudsecure-wp-security .rename-login-page-name-input {
 	flex-grow: 1;
 }
 
@@ -505,7 +505,7 @@ border: none;
  */
 
 /* 除外パスのテキストエリア*/
-.restrict-textarea {
+#cloudsecure-wp-security .restrict-textarea {
 	margin-bottom: 8px;
 	border: 1px solid #b7b9bc;
 	padding: 12px;
@@ -524,7 +524,7 @@ border: none;
  */
 
 /* 除外プラグインのエリア */
-.remove-plugin-area {
+#cloudsecure-wp-security .remove-plugin-area {
 	display: flex;
 	justify-content: space-between;
 	flex-wrap: wrap;
@@ -535,7 +535,7 @@ border: none;
 }
 
 /* 除外プラグインのエリアのテキスト */
-.remove-plugin-area-text {
+#cloudsecure-wp-security .remove-plugin-area-text {
 	width: calc(50% - 10px);
 	font-size: 13px;
 	font-weight: 400;
@@ -543,13 +543,13 @@ border: none;
 }
 
 /* 除外プラグインのテキストエリアを囲む */
-.remove-plugin-area-textarea-wrapper {
+#cloudsecure-wp-security .remove-plugin-area-textarea-wrapper {
 	position: relative;
 	width: calc(50% - 10px);
 }
 
 /* 除外プラグインのテキストエリア */
-.remove-plugin-area-textarea {
+#cloudsecure-wp-security .remove-plugin-area-textarea {
 	position: relative;
 	border: 1px solid #b7b9bc;
 	padding: 8px 10px;
@@ -558,12 +558,12 @@ border: none;
 }
 
 /* 除外プラグインのテキストエリアのようなdivを囲む */
-.remove-plugin-area-like-textarea-wrapper {
+#cloudsecure-wp-security .remove-plugin-area-like-textarea-wrapper {
 	position: relative;
 	width: calc(50% - 10px);
 }
 
-.remove-plugin-area-like-textarea-wrapper::after {
+#cloudsecure-wp-security .remove-plugin-area-like-textarea-wrapper::after {
 	position: absolute;
 	top: 50%;
 	left: -5.5px;
@@ -580,7 +580,7 @@ border: none;
 }
 
 /* 除外プラグインのテキストエリアのようなdiv */
-.remove-plugin-area-like-textarea {
+#cloudsecure-wp-security .remove-plugin-area-like-textarea {
 	border: 1px solid #b7b9bc;
 	border-radius: 3px;
 	padding: 8px 10px;
@@ -589,12 +589,12 @@ border: none;
 	overflow: auto;
 }
 
-.remove-plugin-area-like-textarea ul{
+#cloudsecure-wp-security .remove-plugin-area-like-textarea ul{
 	margin: 0;
 }
 
 /* 有効なプラグインのリスト */
-#active-plugins li {
+#cloudsecure-wp-security #active-plugins li {
 	display: flex;
 	align-items: center;
 	-moz-column-gap: 2px;
@@ -602,7 +602,7 @@ border: none;
 }
 
 /* 有効なプラグインのリスト横のボタン */
-.btn-exclude {
+#cloudsecure-wp-security .btn-exclude {
 	display: block;
 	width: 13px;
 	height: 13px;
@@ -611,7 +611,7 @@ border: none;
 	font-size: 0;
 }
 
-.btn-exclude:hover {
+#cloudsecure-wp-security .btn-exclude:hover {
 	cursor: pointer;
 }
 
@@ -623,7 +623,7 @@ border: none;
  */
 
 /* ログイン通知ページのテキストエリア */
-.login-notification-textarea {
+#cloudsecure-wp-security .login-notification-textarea {
 	border: 1px solid #dbdcdd;
 	border-radius: 4px;
 	padding: 4px 10px;
@@ -804,42 +804,42 @@ border: none;
 @media screen and (max-width: 768px) {
 
 	/* boxの各行のタイトル */
-	.box-row-title {
+	#cloudsecure-wp-security .box-row-title {
 		width: 100%;
 	}
 
 	/* boxの行の内容 */
-	.box-row-content {
+	#cloudsecure-wp-security .box-row-content {
 		width: 100%;
 	}
 
 	/* input前にあるテキスト */
-	.before-input {
+	#cloudsecure-wp-security .before-input {
 		white-space: pre-wrap;
 	}
 
 	/* 除外プラグインのエリアのテキスト */
-	.remove-plugin-area-text {
+	#cloudsecure-wp-security .remove-plugin-area-text {
 		width: 100%;
 	}
 
-	.remove-plugin-area-text.order-1 {
+	#cloudsecure-wp-security .remove-plugin-area-text.order-1 {
 		order: 1;
 	}
 
-	.remove-plugin-area-text.order-3 {
+	#cloudsecure-wp-security .remove-plugin-area-text.order-3 {
 		order: 3;
 	}
 
 	/* 除外プラグインのテキストエリアを囲む */
-	.remove-plugin-area-textarea-wrapper {
+	#cloudsecure-wp-security .remove-plugin-area-textarea-wrapper {
 		order: 2;
 		margin-bottom: 30px;
 		width: 100%;
 	}
 
 	/* 除外プラグインのテキストエリア横の矢印 */
-	.remove-plugin-area-textarea-wrapper::after {
+	#cloudsecure-wp-security .remove-plugin-area-textarea-wrapper::after {
 		position: absolute;
 		bottom: -25px;
 		left: 50%;
@@ -853,12 +853,12 @@ border: none;
 	}
 
 	/* 除外プラグインのテキストエリアのようなdivを囲む */
-	.remove-plugin-area-like-textarea-wrapper {
+	#cloudsecure-wp-security .remove-plugin-area-like-textarea-wrapper {
 		order: 4;
 		width: 100%;
 	}
 
-	.remove-plugin-area-like-textarea-wrapper::after {
+	#cloudsecure-wp-security .remove-plugin-area-like-textarea-wrapper::after {
 		display: none;
 	}
 }
@@ -872,7 +872,7 @@ border: none;
 @media screen and (max-width: 1100px) {
 
 	/* 変更後のログインurlの入力欄 */
-	.rename-login-page-name-input {
+	#cloudsecure-wp-security .rename-login-page-name-input {
 		flex-grow: 0;
 		width: 100%;
 	}

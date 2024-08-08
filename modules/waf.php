@@ -306,12 +306,14 @@ class CloudSecureWP_Waf extends CloudSecureWP_Waf_Engine {
 		$locationmatch_rules = $this->waf_rules->get_locationmatch_rules();
 		$remove_rules        = array(
 			'ajax_editor'    => array('950001', '950901', '950004', '950904', '950006', '950906', '950007', '950907', '950908', '950013', '950019', 'm340095' ),
-			'ajax_customize' => array( '950904', '950906', '950004' ),
-			'rest_api'       => array( '950004' ),
+			'ajax_customize' => array( '950904', '950906', '950004', '950001', '950007' ),
+			'rest_api'       => array( '950004', '950001', '950007' ),
 			'comment'        => array( '950004' ),
 			'coccon'         => array( '950004' ),
 			'emanon'         => array( '950004', '950001', '950007' ),
 			'vkexunit'       => array( '950004', '950001', '950007' ),
+			'nishiki'        => array( '950004', '950001', '950007' ),
+			'swell'          => array( '950004', '950001', '950007' ),
 		);
 
 		$results = $this->waf_engine( $waf_rules, $locationmatch_rules, $settings[ self::KEY_AVAILABLE_RULES ], $remove_rules );

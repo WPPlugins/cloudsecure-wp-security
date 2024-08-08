@@ -639,11 +639,21 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 				}
 			}
 
-		// 投稿・編集の操作は特定のルールを除外する
+		// 投稿・編集の操作は特定のルールを除外する(rest_api)
 		} elseif ( preg_match( '/templates|blocks|template-parts|navigation|global-styles|pages|posts|batch/', $request_items['request_filename'] ) === 1 ) {
 			if ( in_array( $rule_id, $remove_rules['rest_api'], true ) ) {
 				if ( preg_match( '/_locale\=user/', $_SERVER['QUERY_STRING'] ?? '' ) === 1 ) {
 					$is_rule_removed = true;
+				}
+			}
+
+		// 投稿・編集の操作は特定のルールを除外する(post.php)
+		} elseif ( preg_match( '/wp-admin\/post\.php/', $request_items['request_filename'] ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['rest_api'], true ) ) {
+				if ( isset( $request_items['args']['action'] ) ) {
+					if ( $request_items['args']['action'] === 'editpost' ) {
+						$is_rule_removed = true;
+					}
 				}
 			}
 
@@ -708,6 +718,26 @@ class CloudSecureWP_Waf_Engine extends CloudSecureWP_Common {
 			if ( in_array( $rule_id, $remove_rules['vkexunit'], true ) ) {
 				if ( preg_match( '/page\=vkExUnit_main_setting/', $_SERVER['QUERY_STRING'] ?? '' ) === 1 ) {
 					$is_rule_removed = true;
+				}
+			}
+
+		// nishikiルール除外
+		} elseif ( preg_match( '/wp-admin\/admin.php\?page\=nishiki-pro-general\.php/', $_SERVER['HTTP_REFERER'] ?? '' ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['nishiki'], true ) ) {
+				if ( isset( $request_items['args']['action'] ) ) {
+					if ( $request_items['args']['action'] === 'update' ) {
+						$is_rule_removed = true;
+					}
+				}
+			}
+
+		// swellルール除外
+		} elseif ( preg_match( '/wp-admin\/admin.php\?page\=swell_settings_editor/', $_SERVER['HTTP_REFERER'] ?? '' ) === 1 ) {
+			if ( in_array( $rule_id, $remove_rules['swell'], true ) ) {
+				if ( isset( $request_items['args']['action'] ) ) {
+					if ( $request_items['args']['action'] === 'update' ) {
+						$is_rule_removed = true;
+					}
 				}
 			}
 
