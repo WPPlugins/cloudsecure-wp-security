@@ -239,6 +239,14 @@ class CloudSecureWP_Restrict_Admin_Page extends CloudSecureWP_Common {
 	}
 
 	/**
+	 * 管理画面に通知表示
+	 */
+	public function admin_notices() {
+		$feature = '管理画面アクセス制限';
+		$this->prepare_admin_notices( self::KEY_FEATURE, $feature );
+	}
+
+	/**
 	 * 有効化
 	 * CloudSecureWP_Disable_Login->activate() が先に実行される必要あり（DBテーブル作成のため）
 	 *

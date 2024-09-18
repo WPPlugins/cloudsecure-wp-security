@@ -153,6 +153,24 @@ class CloudSecureWP_Common {
 	}
 
 	/**
+	 * 機能OFF 管理画面に通知表示
+	 */
+	public function prepare_admin_notices( $key_feature, $feature ) {
+		if ( ! current_user_can( 'administrator' ) ) {
+			return;
+		}
+
+		?>
+		<div class="notice notice-error is-dismissible">
+			<p><strong>【CloudSecure WP Security】</strong></p>
+			<p>.htaccessファイルに変更が加えられたため、一時的に<strong><?php esc_html( print( $feature ) ); ?>機能</strong>を無効にしました。</p>
+			<p>再度有効にする場合は、<a href="<?php esc_html( print( admin_url( 'admin.php?page=cloudsecurewp_' . $key_feature ) ) ); ?>">設定画面</a>から機能を有効にしてください。</p>
+		</div>
+		<?php
+	}
+
+
+	/**
 	 * USERAGENT 取得
 	 *
 	 * @return string

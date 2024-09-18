@@ -171,21 +171,23 @@ class CloudSecureWP_Waf extends CloudSecureWP_Waf_Engine {
 		$table           = $wpdb->get_var( "SHOW TABLES LIKE '{$table_name}'" );
 		$charset_collate = $wpdb->get_charset_collate();
 
-		$sql = "CREATE TABLE {$table_name} ( 
-			id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, 
-			access_at DATETIME, 
-			attack VARCHAR( 255 ) NOT NULL DEFAULT '', 
-			url VARCHAR( 32767 ) NOT NULL DEFAULT '', 
-			matched VARCHAR( 32767 ) NOT NULL DEFAULT '', 
-			ip VARCHAR( 39 ) NOT NULL DEFAULT '', 
-			UNIQUE KEY id ( id ) 
-			) {$charset_collate}";
-
 		if ( ! is_null( $table ) ) {
-			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-			dbDelta( $sql );
+			$sql  = "ALTER TABLE {$table_name} ALTER url DROP DEFAULT";
+			$sql2 = "ALTER TABLE {$table_name} ALTER matched DROP DEFAULT";
+			$wpdb->query( $sql );
+			$wpdb->query( $sql2 );
 
 		} else {
+			$sql = "CREATE TABLE {$table_name} ( 
+				id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, 
+				access_at DATETIME, 
+				attack VARCHAR( 255 ) NOT NULL DEFAULT '', 
+				url VARCHAR( 32767 ) NOT NULL, 
+				matched VARCHAR( 32767 ) NOT NULL, 
+				ip VARCHAR( 39 ) NOT NULL DEFAULT '', 
+				UNIQUE KEY id ( id ) 
+				) {$charset_collate}";
+
 			$wpdb->query( $sql );
 		}
 	}
@@ -213,6 +215,14 @@ class CloudSecureWP_Waf extends CloudSecureWP_Waf_Engine {
 		global $wpdb;
 		$table_name = $this->get_table_name();
 		$max_log    = self::MAX_LOG;
+
+		if ( mb_strlen( $match_results['url'], 'UTF-8' ) > 32767 ) {
+			$match_results['url'] = mb_substr( $match_results['url'], 0, 32767, 'UTF-8' );
+		}
+
+		if ( mb_strlen( $match_results['matched'], 'UTF-8' ) > 32767 ) {
+			$match_results['matched'] = mb_substr( $match_results['matched'], 0, 32767, 'UTF-8' );
+		}
 
 		$data = array(
 			self::COLUMN_ACCESS_AT => $match_results['access_at'],

@@ -170,6 +170,14 @@ class CloudSecureWP_Disable_XMLRPC extends CloudSecureWP_Common {
 	}
 
 	/**
+	 * 管理画面に通知表示
+	 */
+	public function admin_notices() {
+		$feature = 'XML-RPC無効化';
+		$this->prepare_admin_notices( self::KEY_FEATURE, $feature );
+	}
+
+	/**
 	 * xmlrpc_methods
 	 */
 	function xmlrpc_methods( $methods ) {

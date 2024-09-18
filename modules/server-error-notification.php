@@ -48,6 +48,23 @@ class CloudSecureWP_Server_Error_Notification extends CloudSecureWP_Common {
 		$table_name          = $wpdb->prefix . self::TABLE_NAME;
 		$max_items           = self::MAX_ITEMS;
 		$error['created_at'] = current_time( 'mysql' );
+
+		if ( is_null( $error['message'] ) ) {
+			$error['message'] = '';
+		}
+
+		if ( is_null( $error['file'] ) ) {
+			$error['file'] = '';
+		}
+
+		if ( mb_strlen( $error['message'], 'UTF-8' ) > 65535 ) {
+			$error['message'] = mb_substr( $error['message'], 0, 65535, 'UTF-8' );
+		}
+
+		if ( mb_strlen( $error['file'], 'UTF-8' ) > 65535 ) {
+			$error['file'] = mb_substr( $error['file'], 0, 65535, 'UTF-8' );
+		}
+
 		$wpdb->query( 'START TRANSACTION' );
 		$wpdb->insert( $table_name, $error );
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}cloudsecurewp_server_error WHERE id <= (SELECT id FROM (SELECT id FROM {$wpdb->prefix}cloudsecurewp_server_error ORDER BY id DESC LIMIT 1 OFFSET %d) tmp)", $max_items ) );
@@ -210,21 +227,23 @@ class CloudSecureWP_Server_Error_Notification extends CloudSecureWP_Common {
 		$table           = $wpdb->get_var( "SHOW TABLES LIKE '{$table_name}'" );
 		$charset_collate = $wpdb->get_charset_collate();
 
-		$sql = "CREATE TABLE {$table_name} ( 
-			id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, 
-			type VARCHAR( 31 ) NOT NULL DEFAULT 0, 
-			message VARCHAR( 65535 ) NOT NULL DEFAULT '', 
-			file VARCHAR( 65535 ) NOT NULL DEFAULT '', 
-			line INT NOT NULL DEFAULT 0, 
-			created_at DATETIME, 
-			UNIQUE KEY id ( id ) 
-			) {$charset_collate}";
-
-		if ( ! is_null( $table ) ) {
-			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-			dbDelta( $sql );
+	if ( ! is_null( $table ) ) {
+		$sql  = "ALTER TABLE {$table_name} ALTER message DROP DEFAULT";
+		$sql2 = "ALTER TABLE {$table_name} ALTER file DROP DEFAULT";
+		$wpdb->query( $sql );
+		$wpdb->query( $sql2 );
 
 		} else {
+			$sql = "CREATE TABLE {$table_name} ( 
+				id BIGINT( 20 ) UNSIGNED NOT NULL AUTO_INCREMENT, 
+				type VARCHAR( 31 ) NOT NULL DEFAULT 0, 
+				message VARCHAR( 65535 ) NOT NULL, 
+				file VARCHAR( 65535 ) NOT NULL, 
+				line INT NOT NULL DEFAULT 0, 
+				created_at DATETIME, 
+				UNIQUE KEY id ( id ) 
+				) {$charset_collate}";
+
 			$wpdb->query( $sql );
 		}
 	}

@@ -259,6 +259,14 @@ class CloudSecureWP_Rename_Login_Page extends CloudSecureWP_Common {
 	}
 
 	/**
+	 * 管理画面に通知表示
+	 */
+	public function admin_notices() {
+		$feature = 'ログインURL変更';
+		$this->prepare_admin_notices( self::KEY_FEATURE, $feature );
+	}
+
+	/**
 	 * メール通知
 	 *
 	 * @return void

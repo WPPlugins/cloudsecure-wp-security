@@ -68,7 +68,17 @@ class CloudSecureWP_Server_Error_Table extends WP_List_Table {
 	public function column_default( $item, $column_name ) {
 		switch ( $column_name ) {
 			case 'message':
+				if ( mb_strlen( $item[ $column_name ], 'UTF-8' ) === 65535 ) {
+					$item[ $column_name ] = $item[ $column_name ] . '...';
+				}
 				return nl2br( esc_html( $item[ $column_name ] ) );
+
+			case 'file':
+				if ( mb_strlen( $item[ $column_name ], 'UTF-8' ) === 65535 ) {
+					$item[ $column_name ] = $item[ $column_name ] . '...';
+				}
+				return esc_html( $item[ $column_name ] );
+
 			default:
 				return esc_html( $item[ $column_name ] );
 		}

@@ -169,6 +169,7 @@ class CloudSecureWP extends CloudSecureWP_Common {
 					add_filter( 'auth_redirect_scheme', array( $this->rename_login_page, 'auth_redirect_scheme' ), 99, 1 );
 
 				} else {
+					add_action( 'admin_notices', array( $this->rename_login_page, 'admin_notices' ), 10, 0 );
 					$this->rename_login_page->deactivate();
 				}
 			} else {
@@ -186,6 +187,7 @@ class CloudSecureWP extends CloudSecureWP_Common {
 					add_action( 'wp_login', array( $this->restrict_admin_page, 'update' ), 1, 2 );
 
 				} else {
+					add_action( 'admin_notices', array( $this->restrict_admin_page, 'admin_notices' ), 10, 0 );
 					$this->restrict_admin_page->deactivate();
 				}
 			} else {
@@ -197,6 +199,7 @@ class CloudSecureWP extends CloudSecureWP_Common {
 			if ( $this->disable_xmlrpc->is_enabled() ) {
 				if ( $this->disable_xmlrpc->is_pingback_disabled() ) {
 					if ( $this->htaccess->setting_tag_exists( $this->disable_xmlrpc->get_feature_key() ) ) {
+						add_action( 'admin_notices', array( $this->disable_xmlrpc, 'admin_notices' ), 10, 0 );
 						$this->disable_xmlrpc->deactivate();
 					} else {
 						add_filter( 'xmlrpc_methods', array( $this->disable_xmlrpc, 'xmlrpc_methods' ) );
@@ -205,6 +208,7 @@ class CloudSecureWP extends CloudSecureWP_Common {
 
 				if ( $this->disable_xmlrpc->is_xmlrpc_disabled() ) {
 					if ( ! $this->htaccess->setting_tag_exists( $this->disable_xmlrpc->get_feature_key() ) ) {
+						add_action( 'admin_notices', array( $this->disable_xmlrpc, 'admin_notices' ), 10, 0 );
 						$this->disable_xmlrpc->deactivate();
 					}
 				}
@@ -561,6 +565,11 @@ class CloudSecureWP extends CloudSecureWP_Common {
 		if ( version_compare( $old_version, '1.3.0' ) < 0 ) {
 			$this->waf->activate();
 			$this->disable_access_system_file->activate();
+		}
+
+		if ( version_compare( $old_version, '1.3.7' ) < 0 ) {
+			$this->waf->activate();
+			$this->server_error_notification->activate();
 		}
 
 		$this->config->set( 'version', $now_version );
