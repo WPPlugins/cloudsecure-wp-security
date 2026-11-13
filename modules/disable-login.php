@@ -147,7 +147,7 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 	public function create_table(): void {
 		global $wpdb;
 		$table_name = $this->get_table_name();
-		$table      = $wpdb->get_var( "SHOW TABLES LIKE '{$table_name}'" );
+		$table      = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table_name ) ) );
 
 		if ( is_null( $table ) ) {
 			$charset_collate = $wpdb->get_charset_collate();
@@ -166,6 +166,35 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 	}
 
 	/**
+	 * ログイン成功時の無効化情報リセット
+	 *
+	 * ログインフォーム・XML-RPCいずれの経路でも、ログイン成功時に
+	 * 当該IPの失敗カウントをリセットしステータスを成功にする。
+	 *
+	 * @param string $ip
+	 * @return void
+	 */
+	public function reset_on_success( string $ip ): void {
+		global $wpdb;
+
+		$this->remove_expired_login();
+
+		$data = array(
+			'ip'           => $ip,
+			'status'       => self::LOGIN_STATUS_SUCCESS,
+			'failed_count' => 0,
+			'login_at'     => current_time( 'mysql' ),
+		);
+
+		$row = $this->get_row_by_ip( $ip );
+		if ( empty( $row ) ) {
+			$wpdb->insert( $this->get_table_name(), $data );
+		} else {
+			$wpdb->update( $this->get_table_name(), $data, array( 'ip' => $ip ) );
+		}
+	}
+
+	/**
 	 * 期限切れログイン情報削除
 	 *
 	 * @return void
@@ -175,7 +204,7 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 
 		$table_name   = $this->get_table_name();
 		$expired_hour = self::LOGIN_EXPIRED_HOUR;
-		$sql          = "DELETE FROM {$table_name} WHERE login_at < SYSDATE() - INTERVAL {$expired_hour} HOUR;";
+		$sql          = $wpdb->prepare( "DELETE FROM {$table_name} WHERE login_at < SYSDATE() - INTERVAL %d HOUR", $expired_hour );
 
 		$wpdb->query( $sql );
 	}
@@ -212,10 +241,16 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 	/**
 	 * wp_login_failed
 	 *
-	 * @param string $user_name
+	 * @param string        $user_name
+	 * @param WP_Error|null $error
 	 * @return void
 	 */
-	public function wp_login_failed( $user_name ): void {
+	public function wp_login_failed( $user_name, $error = null ): void {
+		// 2段階認証のXML-RPCログイン拒否の場合はカウントしない
+		if ( is_wp_error( $error ) && $error->get_error_code() === 'xmlrpc_login_denied' ) {
+			return;
+		}
+
 		global $wpdb;
 
 		$this->set_login_status( self::LOGIN_STATUS_FAILED );
@@ -230,7 +265,6 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 			'login_at'     => $now_datetime,
 		);
 
-		$wpdb->query( 'START TRANSACTION' );
 		$this->remove_expired_login();
 		$row = $this->get_row_by_ip( $ip );
 
@@ -241,19 +275,19 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 			$row['status']       = (int) $row['status'];
 			$row['failed_count'] = (int) $row['failed_count'];
 
-			$this->set_login_status( $row['status'] );
-
 			if ( self::LOGIN_STATUS_FAILED === $row['status'] ) {
 				$now_failed_count = $row['failed_count'] + 1;
 				$interval_time    = strtotime( $row['login_at'] ) + (int) $this->config->get( self::KEY_INTERVAL );
 
-				if ( (int) $this->config->get( self::KEY_LIMIT ) <= $now_failed_count ) {
-					$data['status']       = self::LOGIN_STATUS_DISABLED;
-					$data['failed_count'] = $now_failed_count;
+				if ( $now_time <= $interval_time ) {
 
-				} elseif ( $now_time <= $interval_time ) {
-					$data['failed_count'] = $now_failed_count;
-					$data['login_at']     = $row['login_at'];
+					if ( (int) $this->config->get( self::KEY_LIMIT ) <= $now_failed_count ) {
+						$data['status']       = self::LOGIN_STATUS_DISABLED;
+						$data['failed_count'] = $now_failed_count;
+					} else {
+						$data['failed_count'] = $now_failed_count;
+						$data['login_at']     = $row['login_at'];
+					}
 				}
 			} elseif ( self::LOGIN_STATUS_DISABLED === $row['status'] ) {
 				$duration_time = strtotime( $row['login_at'] ) + (int) $this->config->get( self::KEY_DURATION );
@@ -261,12 +295,13 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 				if ( $now_time <= $duration_time ) {
 					$data['status']   = $row['status'];
 					$data['login_at'] = $row['login_at'];
+
+					$this->set_login_status( $row['status'] );
 				}
 			}
 			$wpdb->update( $this->get_table_name(), $data, array( 'ip' => $ip ) );
 
 		}
-		$wpdb->query( 'COMMIT' );
 	}
 
 	/**
@@ -285,7 +320,7 @@ class CloudSecureWP_Disable_Login extends CloudSecureWP_Common {
 	 * @param string $password
 	 */
 	public function authenticate( $user, $user_name, $password ) {
-		if ( $this->is_disable() ) {
+		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'] && $this->is_disable() ) {
 			return new WP_Error( self::ERROR_CODE, 'ログイン失敗回数が上限に達したためログインが無効化されました。' );
 		}
 		return $user;
